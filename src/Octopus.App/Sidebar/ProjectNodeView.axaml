@@ -1,0 +1,298 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:lucide="https://github.com/AIDotNet/TKCode.Arc/lucide"
+             xmlns:common="using:Octopus.App.Common"
+             xmlns:vm="using:Octopus.App.Sidebar"
+             x:Class="Octopus.App.Sidebar.ProjectNodeView"
+             x:DataType="vm:ProjectNodeViewModel">
+    <UserControl.Styles>
+        <!-- The project header row of the tree: a flat row like the item rows, with the current project accented. -->
+        <Style Selector="Button.nodeHead">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="8,5,56,5" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="CornerRadius" Value="{arc:ArcDesignTokenResource RadiusControl}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusAdorner" Value="{x:Null}" />
+        </Style>
+        <Style Selector="Button.nodeHead:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#14FFFFFF" />
+        </Style>
+        <Style Selector="Button.nodeHead.current">
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.nodeHead.current /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#1FFFFFFF" />
+        </Style>
+        <!-- The row's own actions (··· project menu, + new session): quiet at rest, shown while the row is hovered.
+             The current project keeps them visible, so the menu is always one click away. -->
+        <Style Selector="Button.nodeAction">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="PART_Act" Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.nodeAction:pointerover /template/ Border#PART_Act">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource Border}" />
+        </Style>
+        <Style Selector="Button.nodeAction.always">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="Grid.nodeHost:pointerover Button.nodeAction">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <!-- A history row's delete button: hidden at rest, shown while the pointer is over the row; the trash
+             turns red when the pointer is on it. The star is quiet at rest too (a starred row keeps it lit). -->
+        <Style Selector="Panel.delWrap, Panel.starWrap">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="Button.historyRow:pointerover Panel.delWrap, Button.historyRow:pointerover Panel.starWrap">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="Panel.starWrap.starred">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <!-- The in-place rename editor of a history row's title. -->
+        <Style Selector="TextBox.renameBox">
+            <Setter Property="MinHeight" Value="20" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource Surface}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Accent}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="InnerLeftContent" Value="{x:Null}" />
+        </Style>
+        <Style Selector="Panel.delWrap lucide|LucideIcon">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextMuted}" />
+        </Style>
+        <Style Selector="Panel.delWrap arc|Button:pointerover lucide|LucideIcon">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+        <!-- Expanding motion (the settled prototype): the layout snaps instantly (no height animation) while the
+             chevron rotates 140ms and the rows fade in 120ms, so a fold never re-measures the subtree per frame.
+             chev points right (0 -> 90 when open); chevDown points down (0 -> 180 when unfolded). -->
+        <Style Selector="Panel.chev, Panel.chevDown">
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Setter Property="RenderTransform" Value="rotate(0deg)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.14" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Panel.chev.open">
+            <Setter Property="RenderTransform" Value="rotate(90deg)" />
+        </Style>
+        <Style Selector="Panel.chevDown.open">
+            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        </Style>
+        <!-- The rows appear with a 120ms fade; folding stays an instant cut (IsVisible), only the reveal animates. -->
+        <Style Selector="StackPanel.nodeBody">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.12" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="StackPanel.nodeBody.open">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </UserControl.Styles>
+
+    <StackPanel>
+        <!-- The header row: the fold chevron, the project tile, the name, the activity badges, and the row's own
+             actions (··· menu, + new session) pinned to the right edge. -->
+        <Grid Classes="nodeHost">
+            <Button x:Name="NodeHeadButton" Classes="nodeHead" Classes.current="{Binding IsCurrent}"
+                    Command="{Binding ToggleCommand}"
+                    AutomationProperties.Name="{Binding FolderName}"
+                    arc:Tooltip.Tip="{Binding Path}">
+                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="7">
+                    <!-- Folded: a right chevron that rotates 140ms to point down when the project unfolds. -->
+                    <Panel Grid.Column="0" Classes="chev" Classes.open="{Binding IsExpanded}" Width="12" Height="12"
+                           VerticalAlignment="Center">
+                        <lucide:LucideIcon Kind="ChevronRight" Size="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                    </Panel>
+                    <!-- The project's tile: Codex's line folder. Folded shows the closed folder; open shows it with the
+                         front tray down, so the row reads as an opened folder like Codex's tree. -->
+                    <Path Grid.Column="1" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center"
+                          IsVisible="{Binding !IsExpanded}"
+                          Fill="Transparent" Stroke="{arc:ArcDesignTokenResource TextSecondary}" StrokeThickness="1.5"
+                          StrokeJoin="Round" StrokeLineCap="Round"
+                          Data="M3.5 7.4C3.5 5.5 4.9 4.2 6.6 4.2H9.3C9.95 4.2 10.57 4.45 11.03 4.9L11.83 5.68C12.14 5.98 12.55 6.15 12.98 6.15H17.4C19.1 6.15 20.5 7.4 20.5 9.3V16.6C20.5 18.5 19.1 19.8 17.4 19.8H6.6C4.9 19.8 3.5 18.5 3.5 16.6V7.4Z" />
+                    <Path Grid.Column="1" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center"
+                          IsVisible="{Binding IsExpanded}"
+                          Fill="Transparent" Stroke="{arc:ArcDesignTokenResource TextSecondary}" StrokeThickness="1.5"
+                          StrokeJoin="Round" StrokeLineCap="Round"
+                          Data="M3.5 7.4C3.5 5.5 4.9 4.2 6.6 4.2H9.3C9.95 4.2 10.57 4.45 11.03 4.9L11.83 5.68C12.14 5.98 12.55 6.15 12.98 6.15H17.4C19.1 6.15 20.5 7.4 20.5 9.3V10.4M3.5 9.4V11.1L5.35 17.25C5.71 18.45 6.75 19.35 8 19.35H17.55C18.65 19.35 19.6 18.6 19.95 17.55L21.85 12.05C22.25 10.85 21.35 9.65 20.05 9.65H9.4C8.4 9.65 7.5 10.25 7.1 11.2L5.35 16.15" />
+                    <TextBlock Grid.Column="2" Classes="body" VerticalAlignment="Center" Text="{Binding FolderName}"
+                               TextTrimming="CharacterEllipsis" />
+                    <!-- Activity badges: a spinner while an agent works, a yellow dot when one waits, a green dot when done. -->
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <arc:ArcSpinner Width="11" Height="11" VerticalAlignment="Center" IsVisible="{Binding IsWorking}"
+                                        Foreground="{arc:ArcDesignTokenResource AccentStrong}" />
+                        <Ellipse Width="7" Height="7" VerticalAlignment="Center" IsVisible="{Binding NeedsInput}"
+                                 Fill="{arc:ArcDesignTokenResource Warning}" />
+                        <Ellipse Width="7" Height="7" VerticalAlignment="Center" IsVisible="{Binding IsDone}"
+                                 Fill="{arc:ArcDesignTokenResource Success}" />
+                    </StackPanel>
+                </Grid>
+            </Button>
+            <StackPanel Orientation="Horizontal" Spacing="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Margin="0,0,5,0">
+                <Button x:Name="NodeMoreButton"
+                        Classes="nodeAction"
+                        AutomationProperties.Name="{l:AppLangResource ProjectMenu}"
+                        arc:Tooltip.Tip="{l:AppLangResource ProjectMenu}" arc:Tooltip.Side="Bottom">
+                    <lucide:LucideIcon Kind="MoreHorizontal" Size="13" />
+                </Button>
+                <Button Classes="nodeAction" Classes.always="{Binding IsCurrent}"
+                        Click="OnNewSessionClick"
+                        AutomationProperties.Name="{l:AppLangResource PanelNewSession}"
+                        arc:Tooltip.Tip="{l:AppLangResource PanelNewSession}" arc:Tooltip.Side="Bottom">
+                    <lucide:LucideIcon Kind="Plus" Size="13" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Open: the project's rows. Another project lists its items (clicking one switches to it); the current
+             project shows its details block, built only while it is the current one. Every project folds out over its
+             past sessions: the agent's icon and the session's title. No big inline path or name form: the project's
+             menu (···) holds rename, groups, icon, reveal and remove, so the tree never jumps. -->
+        <StackPanel Classes="nodeBody" Classes.open="{Binding IsExpanded}" IsVisible="{Binding IsExpanded}" Margin="14,1,0,3" Spacing="1">
+            <ItemsControl ItemsSource="{Binding Items}" IsVisible="{Binding !IsCurrent}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="1" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ItemRowViewModel"><vm:ItemRowView /></DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ContentControl Content="{Binding Details}" IsVisible="{Binding IsCurrent}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate x:DataType="vm:ProjectPanelViewModel"><vm:ProjectDetailsView /></DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+
+            <!-- The project's past sessions: what the agents saved in its folders. -->
+            <StackPanel IsVisible="{Binding HasHistory}" Margin="{DynamicResource OctopusPanelHeaderMargin}" Spacing="1">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <Button Classes="row" HorizontalAlignment="Left" Padding="4,2"
+                            Command="{Binding ToggleHistoryCommand}"
+                            AutomationProperties.Name="{l:AppLangResource PanelSessionHistory}"
+                            arc:Tooltip.Tip="{l:AppLangResource PanelSessionHistoryScope}">
+                        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                            <Panel Classes="chev" Classes.open="{Binding HistoryExpanded}" Width="11" Height="11"
+                                   VerticalAlignment="Center">
+                                <lucide:LucideIcon Kind="ChevronRight" Size="11" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                            </Panel>
+                            <TextBlock Classes="caption" FontWeight="SemiBold"
+                                       Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                                       Text="{l:AppLangResource PanelSessionHistory}" VerticalAlignment="Center" />
+                            <TextBlock Classes="hint" Text="{Binding HistoryCount}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <arc:ArcSpinner Grid.Column="1" Width="11" Height="11" VerticalAlignment="Center"
+                                    IsVisible="{Binding IsHistoryLoading}"
+                                    Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding VisibleHistorySessions}" IsVisible="{Binding HistoryExpanded}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SessionHistoryRowViewModel">
+                            <Button Classes="row historyRow" Height="{DynamicResource OctopusItemRowHeight}"
+                                    Command="{Binding ResumeCommand}"
+                                    AutomationProperties.Name="{Binding DisplayTitle}"
+                                    arc:Tooltip.Tip="{Binding DisplayTitle}">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="8" Margin="{DynamicResource OctopusItemRowMargin}">
+                                    <common:AgentIcon AgentId="{Binding AgentId}" AgentName="{Binding AgentName}"
+                                                      Size="{DynamicResource OctopusItemAgentIconSize}" Margin="{DynamicResource OctopusItemAgentIconMargin}" />
+                                    <TextBlock Grid.Column="1" Classes="body" VerticalAlignment="Center" Text="{Binding DisplayTitle}"
+                                               IsVisible="{Binding !IsEditingTitle}"
+                                               TextTrimming="CharacterEllipsis" DoubleTapped="OnHistoryTitleDoubleTapped" />
+                                    <TextBox Grid.Column="1" Classes="renameBox" VerticalAlignment="Center"
+                                             IsVisible="{Binding IsEditingTitle}"
+                                             Text="{Binding EditedTitle, Mode=TwoWay}"
+                                             KeyDown="OnHistoryTitleKeyDown" LostFocus="OnHistoryTitleLostFocus" />
+                                    <Panel Grid.Column="2" Classes="starWrap" Classes.starred="{Binding IsStarred}" VerticalAlignment="Center">
+                                        <arc:Button Classes="icon" Variant="Ghost" Width="18" Height="18"
+                                                    Command="{Binding ToggleStarCommand}"
+                                                    AutomationProperties.Name="{l:AppLangResource HistoryStarSession}">
+                                            <Panel>
+                                                <lucide:LucideIcon Kind="Star" Size="11" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                   Foreground="{arc:ArcDesignTokenResource TextMuted}" IsVisible="{Binding !IsStarred}" />
+                                                <lucide:LucideIcon Kind="Star" Size="11" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                   Foreground="{arc:ArcDesignTokenResource Warning}" IsVisible="{Binding IsStarred}" />
+                                            </Panel>
+                                        </arc:Button>
+                                    </Panel>
+                                    <arc:ArcSpinner Grid.Column="3" Width="11" Height="11" VerticalAlignment="Center"
+                                                    IsVisible="{Binding IsBusy}"
+                                                    Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                                    <Panel Grid.Column="4" Classes="delWrap" VerticalAlignment="Center">
+                                        <arc:ArcSpinner Width="11" Height="11" VerticalAlignment="Center"
+                                                        IsVisible="{Binding IsDeleting}"
+                                                        Foreground="{arc:ArcDesignTokenResource Danger}" />
+                                        <arc:Button Classes="icon" Variant="Ghost" Width="20" Height="20"
+                                                    IsVisible="{Binding !IsDeleting}"
+                                                    Command="{Binding DeleteCommand}"
+                                                    AutomationProperties.Name="{l:AppLangResource PanelDeleteSession}"
+                                                    arc:Tooltip.Tip="{l:AppLangResource PanelDeleteSession}" arc:Tooltip.Side="Bottom">
+                                            <lucide:LucideIcon Kind="Trash2" Size="12" />
+                                        </arc:Button>
+                                    </Panel>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <!-- Codex-style preview: five sessions, then a quiet row that unfolds the rest (and folds them back). -->
+                <Button Classes="row historyMore" Height="{DynamicResource OctopusItemRowHeight}"
+                        IsVisible="{Binding HasMoreHistory}"
+                        Command="{Binding ToggleHistoryShowAllCommand}"
+                        AutomationProperties.Name="{Binding HistoryToggleText}"
+                        arc:Tooltip.Tip="{l:AppLangResource PanelSessionHistory}">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+                                Margin="{DynamicResource OctopusItemRowMargin}">
+                        <Panel Classes="chevDown" Classes.open="{Binding HistoryShowAll}" Width="11" Height="11"
+                               VerticalAlignment="Center">
+                            <lucide:LucideIcon Kind="ChevronDown" Size="11" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                        </Panel>
+                        <TextBlock Classes="hint" Text="{Binding HistoryToggleText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

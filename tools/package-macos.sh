@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# Builds Octopus.app + a .dmg for one macOS runtime id from a self-contained publish, and a .zip of the same app for
+# automatic updates (design/10-自动更新.md §5.3).
+#
+#   tools/package-macos.sh <rid: osx-arm64|osx-x64> <version> <out-dir>
+#
+# Environment:
+#   SIGN_IDENTITY   codesign identity (a Developer ID Application hash/name). "-" or unset = ad-hoc signature.
+#   NOTARIZE=1      notarize + staple the app and the dmg (needs a real SIGN_IDENTITY and the three variables below).
+#   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_SPECIFIC_PASSWORD
+#   BUNDLE_ID       default com.aidotnet.octopus
+#
+# NativeAOT note: with a recent Xcode linker (ld 27xxx / Xcode 27) ILCompiler 10.0.11 fails to link with
+#   ld: Assertion failed: (_addend == uniqueIndex && "too many large addends")
+# while SDK 10.0.400 still pins ILCompiler 10.0.11. Raise the SDK's ILCompilerPackVersion in
+#   <dotnet-sdk>/Microsoft.NETCoreSdk.BundledVersions.props
+# from 10.0.11 to 10.0.15, or install a newer SDK feature band. The resulting app is unchanged: only the linker input
+# generation differs.
+set -euo pipefail
+
+RID="${1:?usage: package-macos.sh <rid> <version> <out-dir>}"
+VERSION="${2:?usage: package-macos.sh <rid> <version> <out-dir>}"
+OUT="${3:?usage: package-macos.sh <rid> <version> <out-dir>}"
+SIGN_IDENTITY="${SIGN_IDENTITY:--}"
+BUNDLE_ID="${BUNDLE_ID:-com.aidotnet.octopus}"
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd)"
+
+# CFBundleVersion must be dotted numbers: drop any -prerelease / +build suffix.
+NUMERIC_VERSION="${VERSION%%[-+]*}"
+
+echo "==> publish ($RID)"
+# A Release publish for a runtime is NativeAOT (Octopus.App.csproj): one native executable, no managed .dll files that
+# would count as unsigned nested code in Contents/MacOS; the native libraries stay beside it as real Mach-O files.
+AOT="${AOT:-1}"
+PUBLISH_AOT=()
+if [ "$AOT" = "0" ]; then
+  # Fallback when the NativeAOT toolchain cannot link: a self-contained JIT build (larger, slower start).
+  PUBLISH_AOT=(-p:PublishAot=false -p:StripSymbols=false)
+fi
+dotnet publish "$ROOT/src/Octopus.App" -c Release -r "$RID" \
+  -p:Version="$VERSION" -p:DebugType=None -p:DebugSymbols=false -o "$WORK/publish" "${PUBLISH_AOT[@]}"
+# The stripped symbols (Octopus.dSYM) are not shipped.
+rm -rf "$WORK/publish/"*.dSYM
+
+echo "==> assemble Octopus.app"
+APP="$WORK/Octopus.app"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp -R "$WORK/publish/." "$APP/Contents/MacOS/"
+# Static archives are link-time leftovers: not needed at run time, and not signable.
+find "$APP" -name '*.a' -delete
+# Package license/notice files (e.g. Jaunt.THIRD_PARTY_NOTICES.md) land beside the executable; codesign treats any
+# non-Mach-O file in Contents/MacOS as an unsigned subcomponent and refuses to seal the bundle, so keep them in Resources.
+mkdir -p "$APP/Contents/Resources/Notices"
+find "$APP/Contents/MacOS" -maxdepth 1 -type f \( -name '*.md' -o -name '*.txt' \) -exec mv {} "$APP/Contents/Resources/Notices/" \;
+# The built-in plugin packages and authoring skills are data (JS + manifests + docs), not code: same reason. The app looks for them here (PluginsAppModule).
+if [ -d "$APP/Contents/MacOS/BuiltinPlugins" ]; then mv "$APP/Contents/MacOS/BuiltinPlugins" "$APP/Contents/Resources/BuiltinPlugins"; fi
+if [ -d "$APP/Contents/MacOS/BuiltinSkills" ]; then mv "$APP/Contents/MacOS/BuiltinSkills" "$APP/Contents/Resources/BuiltinSkills"; fi
+cp "$ROOT/src/Octopus.App/Assets/Icon/octopus.icns" "$APP/Contents/Resources/octopus.icns"
+sed -e "s|@BUNDLE_ID@|$BUNDLE_ID|g" -e "s|@VERSION@|$NUMERIC_VERSION|g" \
+  "$ROOT/packaging/macos/Info.plist" > "$APP/Contents/Info.plist"
+chmod +x "$APP/Contents/MacOS/Octopus"
+
+echo "==> codesign ($([ "$SIGN_IDENTITY" = "-" ] && echo ad-hoc || echo "$SIGN_IDENTITY"))"
+if [ "$SIGN_IDENTITY" = "-" ]; then TIMESTAMP=(--timestamp=none); else TIMESTAMP=(--timestamp); fi
+# Inner code first (dylibs, createdump, ...), then the bundle itself, which also signs the main executable.
+while IFS= read -r -d '' f; do
+  if file -b "$f" | grep -q 'Mach-O'; then
+    codesign --force --options runtime "${TIMESTAMP[@]}" --sign "$SIGN_IDENTITY" "$f"
+  fi
+done < <(find "$APP/Contents" -type f ! -path "$APP/Contents/MacOS/Octopus" -print0)
+codesign --force --options runtime "${TIMESTAMP[@]}" \
+  --entitlements "$ROOT/packaging/macos/entitlements.plist" --sign "$SIGN_IDENTITY" "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
+
+notarize() { # <file> : submit, wait, fail loudly with Apple's log when not accepted
+  local result status id
+  result="$(xcrun notarytool submit "$1" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+    --password "$APPLE_APP_SPECIFIC_PASSWORD" --wait --output-format json)"
+  status="$(plutil -extract status raw -o - - <<<"$result")"
+  id="$(plutil -extract id raw -o - - <<<"$result")"
+  echo "notarization $id: $status"
+  if [ "$status" != "Accepted" ]; then
+    xcrun notarytool log "$id" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+      --password "$APPLE_APP_SPECIFIC_PASSWORD" || true
+    exit 1
+  fi
+}
+
+if [ "${NOTARIZE:-0}" = "1" ]; then
+  [ "$SIGN_IDENTITY" != "-" ] || { echo "NOTARIZE=1 needs a real SIGN_IDENTITY" >&2; exit 1; }
+  echo "==> notarize app"
+  ditto -c -k --keepParent "$APP" "$WORK/Octopus.zip"
+  notarize "$WORK/Octopus.zip"
+  xcrun stapler staple "$APP"
+fi
+
+# Extended attributes are not part of the bundle: a quarantine flag inherited from a copied folder would make macOS
+# offer "Move to Trash" on the first launch of an app that is otherwise signed and intact. Strip them from the app
+# before it is sealed into the two packages as well, so the copy inside them is born clean.
+xattr -cr "$APP" || true
+
+# The update package: the final app (notarized and stapled when NOTARIZE=1), zipped so ditto -x restores it exactly.
+echo "==> update zip"
+ZIP="$OUT/Octopus-$VERSION-$RID.zip"
+rm -f "$ZIP"
+ditto -c -k --keepParent "$APP" "$ZIP"
+
+echo "==> dmg"
+DMG="$OUT/Octopus-$VERSION-$RID.dmg"
+STAGE="$WORK/dmg"
+mkdir -p "$STAGE"
+cp -R "$APP" "$STAGE/"
+ln -s /Applications "$STAGE/Applications"
+xattr -cr "$STAGE" || true
+rm -f "$DMG"
+hdiutil create -volname "Octopus" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG"
+if [ "$SIGN_IDENTITY" != "-" ]; then
+  codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"
+fi
+if [ "${NOTARIZE:-0}" = "1" ]; then
+  echo "==> notarize dmg"
+  notarize "$DMG"
+  xcrun stapler staple "$DMG"
+  xcrun stapler validate "$DMG"
+fi
+
+# Extended attributes are not part of the bundle: a quarantine flag inherited from a copied folder would make macOS
+# offer "Move to Trash" on the first launch of an app that is otherwise signed and intact. Strip them from the app and
+# both packages so a local build opens without that prompt.
+echo "==> clear extended attributes"
+xattr -cr "$APP" || true
+xattr -cr "$ZIP" || true
+xattr -cr "$DMG" || true
+
+echo "==> $DMG"
+echo "==> $ZIP"

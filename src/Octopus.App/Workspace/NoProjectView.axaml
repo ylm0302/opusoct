@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:vm="using:Octopus.App.Workspace"
+             x:Class="Octopus.App.Workspace.NoProjectView"
+             x:DataType="vm:EmptyStateViewModel">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="28" MaxWidth="440">
+        <Image Width="64" Height="64" HorizontalAlignment="Center"
+               RenderOptions.BitmapInterpolationMode="HighQuality"
+               Source="avares://Octopus/Assets/Icon/logo.png" />
+        <TextBlock Classes="body" Margin="0,20,0,0" HorizontalAlignment="Center"
+                   FontSize="{arc:ArcDesignTokenResource TypeXL}" FontWeight="SemiBold"
+                   Text="{l:AppLangResource WelcomeTitle}" />
+        <TextBlock Margin="0,8,0,0" FontSize="{arc:ArcDesignTokenResource TypeSM}" TextWrapping="Wrap"
+                   TextAlignment="Center" Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                   Text="{l:AppLangResource WelcomeBody}" />
+        <arc:Button Margin="0,26,0,0" HorizontalAlignment="Center" Variant="Primary"
+                    Content="{l:AppLangResource NewProject}" Command="{Binding NewProjectCommand}" />
+    </StackPanel>
+</UserControl>

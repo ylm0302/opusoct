@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:lucide="https://github.com/AIDotNet/TKCode.Arc/lucide"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:local="using:Octopus.App.Settings"
+             xmlns:agents="using:Octopus.App.Settings.Agents"
+             xmlns:general="using:Octopus.App.Settings.General"
+             xmlns:terminal="using:Octopus.App.Settings.Terminal"
+             xmlns:ssh="using:Octopus.App.Settings.Ssh"
+             xmlns:remote="using:Octopus.App.Settings.Remote"
+             xmlns:appearance="using:Octopus.App.Settings.Appearance"
+             xmlns:agui="using:Octopus.App.Settings.AgentGui"
+             xmlns:diag="using:Octopus.App.Settings.Diagnostics"
+             xmlns:shortcuts="using:Octopus.App.Settings.Shortcuts"
+             xmlns:workspaces="using:Octopus.App.Settings.Workspaces"
+             xmlns:experiments="using:Octopus.App.Settings.Experiments"
+             xmlns:about="using:Octopus.App.Settings.About"
+             xmlns:pluginSettings="using:Octopus.App.Plugins.Settings"
+             x:Class="Octopus.App.Settings.SettingsView"
+             x:DataType="local:SettingsViewModel"
+             Focusable="True">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeXL}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Foreground}" />
+        </Style>
+        <Style Selector="TextBlock.subtitle">
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeSM}" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.group">
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeXS}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeSM}" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.name">
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeBase}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Foreground}" />
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeXS}" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.mono">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeXS}" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.DataTemplates>
+        <DataTemplate DataType="agents:AgentsSettingsViewModel">
+            <agents:AgentsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="general:GeneralSettingsViewModel">
+            <general:GeneralPageView />
+        </DataTemplate>
+        <DataTemplate DataType="workspaces:WorkspaceCleanupSettingsViewModel">
+            <workspaces:WorkspaceCleanupPageView />
+        </DataTemplate>
+        <DataTemplate DataType="terminal:TerminalSettingsViewModel">
+            <terminal:TerminalPageView />
+        </DataTemplate>
+        <DataTemplate DataType="ssh:SshSettingsViewModel">
+            <ssh:SshPageView />
+        </DataTemplate>
+        <DataTemplate DataType="remote:AccountDevicesSettingsViewModel">
+            <remote:AccountDevicesPageView />
+        </DataTemplate>
+        <DataTemplate DataType="remote:RemoteAccessSettingsViewModel">
+            <remote:RemoteAccessPageView />
+        </DataTemplate>
+        <DataTemplate DataType="remote:RemoteHostsSettingsViewModel">
+            <remote:RemoteHostsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="appearance:AppearanceSettingsViewModel">
+            <appearance:AppearancePageView />
+        </DataTemplate>
+        <DataTemplate DataType="agui:AgentGuiSettingsViewModel">
+            <agui:AgentGuiPageView />
+        </DataTemplate>
+        <DataTemplate DataType="diag:DiagnosticsSettingsViewModel">
+            <diag:DiagnosticsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="pluginSettings:PluginsSettingsViewModel">
+            <pluginSettings:PluginsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="shortcuts:ShortcutsViewModel">
+            <shortcuts:ShortcutsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="experiments:ExperimentsSettingsViewModel">
+            <experiments:ExperimentsPageView />
+        </DataTemplate>
+        <DataTemplate DataType="about:AboutSettingsViewModel">
+            <about:AboutPageView />
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*" Background="{arc:ArcDesignTokenResource Background}">
+        <!-- Row 0: the room the system's window buttons float in (traffic lights), so the back button below them
+             never sits under them. -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Height="{DynamicResource OctopusTopRowHeight}" />
+        <!-- Arc's sidebar: one section per group, filled from the view model's groups in SettingsView.axaml.cs. -->
+        <arc:Sidebar x:Name="Nav"
+                     Grid.Row="1" Grid.Column="0"
+                     ExpandedWidth="230"
+                     IsCollapseButtonVisible="False"
+                     IsFilterVisible="False"
+                     SelectedKey="{Binding SelectedKey, Mode=TwoWay}">
+            <arc:Sidebar.Header>
+                <arc:Button x:Name="BackButton"
+                            Variant="Ghost"
+                            Size="Small"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Click="OnBackClick">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <lucide:LucideIcon Kind="ArrowLeft" Size="16" />
+                        <TextBlock Text="{l:AppLangResource SettingsBackToApp}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </arc:Button>
+            </arc:Sidebar.Header>
+        </arc:Sidebar>
+
+        <arc:ScrollArea x:Name="ContentScroll" Grid.Row="1" Grid.Column="1">
+            <Border MaxWidth="{DynamicResource OctopusSettingsContentMaxWidth}"
+                    Margin="{DynamicResource OctopusSettingsContentMargin}">
+                <ContentControl Content="{Binding Page}" />
+            </Border>
+        </arc:ScrollArea>
+    </Grid>
+</UserControl>

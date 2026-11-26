@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:diag="using:Octopus.App.Settings.Diagnostics"
+             x:Class="Octopus.App.Settings.Diagnostics.DiagnosticsPageView"
+             x:DataType="diag:DiagnosticsSettingsViewModel">
+    <StackPanel Spacing="{DynamicResource OctopusSettingsPageSpacing}">
+        <StackPanel Spacing="4">
+            <TextBlock Classes="title" Text="{l:AppLangResource SettingsNavDiagnostics}" />
+            <TextBlock Classes="subtitle" Text="{l:AppLangResource DiagnosticsDescription}" />
+        </StackPanel>
+
+        <arc:SettingsGroup Appearance="Plain">
+            <arc:SettingsRow Header="{l:AppLangResource DiagnosticsUptime}">
+                <TextBlock Classes="name" Text="{Binding UptimeText}" VerticalAlignment="Center" />
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource DiagnosticsSidebarRebuild}"
+                             Description="{l:AppLangResource DiagnosticsSidebarRebuildHint}">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock Classes="name" Text="{Binding LastRebuildMilliseconds, StringFormat='{}{0} ms'}" VerticalAlignment="Center" />
+                    <TextBlock Classes="hint" Text="{Binding RebuildCount, StringFormat='{}×{0}'}" VerticalAlignment="Center" />
+                </StackPanel>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource DiagnosticsHistoryLoad}"
+                             Description="{l:AppLangResource DiagnosticsHistoryLoadHint}">
+                <TextBlock Classes="name" Text="{Binding LastHistoryLoadMilliseconds, StringFormat='{}{0} ms'}" VerticalAlignment="Center" />
+            </arc:SettingsRow>
+        </arc:SettingsGroup>
+
+        <TextBlock Classes="group" Text="{l:AppLangResource DiagnosticsDataGroup}" Margin="0,8,0,0" />
+        <arc:SettingsGroup Appearance="Plain">
+            <StackPanel Spacing="6" Margin="0,8,0,12">
+                <TextBlock Classes="label" Text="{l:AppLangResource DiagnosticsIndexPath}" />
+                <TextBlock Classes="mono" Text="{Binding IndexPath}" TextWrapping="Wrap" IsVisible="{Binding IndexPath, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock Classes="label" Text="{l:AppLangResource DiagnosticsMarksPath}" />
+                <TextBlock Classes="mono" Text="{Binding MarksPath}" TextWrapping="Wrap" IsVisible="{Binding MarksPath, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                    <arc:Button Size="Small" Command="{Binding RebuildSessionIndexCommand}"
+                                Content="{l:AppLangResource DiagnosticsRebuildIndex}" />
+                    <TextBlock Classes="hint" IsVisible="{Binding IndexRebuilt}"
+                               Text="{l:AppLangResource DiagnosticsRebuilt}" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Classes="hint" Text="{l:AppLangResource DiagnosticsRebuildIndexHint}" TextWrapping="Wrap" Margin="0,2,0,0" />
+            </StackPanel>
+        </arc:SettingsGroup>
+    </StackPanel>
+</UserControl>

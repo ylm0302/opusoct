@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../Octopus.Core/Octopus.Core.csproj" />
+        <ProjectReference Include="../Octopus.Platform/Octopus.Platform.csproj" />
+        <ProjectReference Include="../Octopus.Storage/Octopus.Storage.csproj" />
+        <PackageReference Include="Microsoft.Data.Sqlite" />
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="Catalog/*.json" />
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="Octopus.Agents.Tests" />
+    </ItemGroup>
+</Project>

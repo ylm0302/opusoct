@@ -1,0 +1,869 @@
+<arcm:Page xmlns="https://github.com/avaloniaui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+           xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+           xmlns:l="using:Octopus.Mobile.Localization"
+           xmlns:vm="using:Octopus.Mobile.Conversations"
+           xmlns:ws="using:Octopus.Mobile.Workspace"
+           xmlns:common="using:Octopus.Mobile.Common"
+           xmlns:ticker="using:Octopus.Ticker"
+           x:Class="Octopus.Mobile.Conversations.ConversationPage"
+           x:DataType="vm:ConversationViewModel"
+           AvoidKeyboard="True">
+    <arcm:Page.Resources>
+        <StreamGeometry x:Key="MoreGlyph">M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z</StreamGeometry>
+        <StreamGeometry x:Key="ClipGlyph">M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7</StreamGeometry>
+        <StreamGeometry x:Key="ChevronDownGlyph">M6 9l6 6 6-6</StreamGeometry>
+        <StreamGeometry x:Key="ChevronRightGlyph">M9 6l6 6-6 6</StreamGeometry>
+        <StreamGeometry x:Key="StopGlyph">M6 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z</StreamGeometry>
+    </arcm:Page.Resources>
+
+    <arcm:Page.Styles>
+        <!-- Right-aligned user message bubble and its attachment chips. -->
+        <Style Selector="Border.userBubble">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource Accent}" />
+            <Setter Property="CornerRadius" Value="16,16,4,16" />
+            <Setter Property="Padding" Value="12,8" />
+        </Style>
+        <Style Selector="Border.attachChip">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource SurfaceMuted}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{arc:ArcDesignTokenResource RadiusPill}" />
+            <Setter Property="Padding" Value="8,3" />
+        </Style>
+
+        <!-- Zero-card pure-text tappable rows for Scheme C unified work area & steps. -->
+        <Style Selector="Button.plainHit">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.plainHit:pressed">
+            <Setter Property="Opacity" Value="0.65" />
+        </Style>
+
+        <!-- Scheme C 3-line sliding ticker typography (zero card). -->
+        <Style Selector="TextBlock.tickerVerb">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="TextBlock.tickerVerb.failed">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+        <Style Selector="TextBlock.tickerTarget">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextMuted}" />
+            <Setter Property="MaxLines" Value="1" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="TextBlock.tickerTarget:not(.thought)">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="TextBlock.tickerTarget.failed">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+
+        <!-- Expanded pure-text step rows (zero card). -->
+        <Style Selector="TextBlock.stepMark">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextMuted}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.stepMark.failed">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+        <Style Selector="TextBlock.stepVerb">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextMuted}" />
+        </Style>
+        <Style Selector="TextBlock.stepVerb.failed">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+        <Style Selector="TextBlock.stepTarget">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextMuted}" />
+            <Setter Property="MaxLines" Value="1" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="TextBlock.stepTarget:not(.thought)">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="TextBlock.stepTarget.failed">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+
+        <!-- Pure-text diff counts & detail lines. -->
+        <Style Selector="TextBlock.diffAddedCount">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Success}" />
+        </Style>
+        <Style Selector="TextBlock.diffRemovedCount">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+        <Style Selector="Border.diffLine">
+            <Setter Property="Padding" Value="6,1" />
+        </Style>
+        <Style Selector="Border.diffLine.added">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource SuccessSubtle}" />
+        </Style>
+        <Style Selector="Border.diffLine.removed">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource DangerSubtle}" />
+        </Style>
+        <Style Selector="TextBlock.diffText">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="TextBlock.diffText.added">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Success}" />
+        </Style>
+        <Style Selector="TextBlock.diffText.removed">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+        <Style Selector="TextBlock.monoOutput">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+            <Setter Property="LineHeight" Value="17" />
+        </Style>
+
+        <!-- Markdown fenced code block. -->
+        <Style Selector="Border.codeBlock">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource SurfaceMuted}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="10,8" />
+        </Style>
+        <Style Selector="TextBlock.codeText">
+            <Setter Property="FontFamily" Value="{arc:ArcDesignTokenResource MonoFontFamily}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Foreground}" />
+            <Setter Property="LineHeight" Value="18" />
+        </Style>
+
+        <!-- Lightweight left-accent strips for interactive permission & question prompts (no heavy card). -->
+        <Style Selector="Border.permStrip">
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Warning}" />
+            <Setter Property="BorderThickness" Value="2,0,0,0" />
+            <Setter Property="Padding" Value="10,4,0,4" />
+        </Style>
+        <Style Selector="Border.permStrip.resolved">
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Border}" />
+        </Style>
+        <Style Selector="TextBlock.permTitle">
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Warning}" />
+        </Style>
+        <Style Selector="Border.permStrip.resolved TextBlock.permTitle">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="arcm|Button.permOption">
+            <Setter Property="Variant" Value="Tinted" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="arcm|Button.permOption.allow">
+            <Setter Property="Variant" Value="Filled" />
+        </Style>
+        <Style Selector="arcm|Button.permOption.reject">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Danger}" />
+        </Style>
+
+        <Style Selector="Border.questionStrip">
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Accent}" />
+            <Setter Property="BorderThickness" Value="2,0,0,0" />
+            <Setter Property="Padding" Value="10,4,0,4" />
+        </Style>
+        <Style Selector="Border.questionStrip.resolved">
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Border}" />
+        </Style>
+        <Style Selector="Button.choiceRow">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource SurfaceMuted}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.choiceRow.selected">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource AccentSubtle}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Accent}" />
+        </Style>
+        <Style Selector="Border.choiceMark">
+            <Setter Property="Width" Value="18" />
+            <Setter Property="Height" Value="18" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Border}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.choiceMark.selected">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource Accent}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Accent}" />
+        </Style>
+
+        <!-- Composer option chips above the prompt field. -->
+        <Style Selector="Button.optionChip">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource SurfaceMuted}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{arc:ArcDesignTokenResource RadiusPill}" />
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+    </arcm:Page.Styles>
+
+    <arcm:Page.DataTemplates>
+        <!-- Scheme C: Single slot in the fixed 3-line sliding live ticker (pure text, zero card). -->
+        <DataTemplate DataType="ws:ConversationTickerLine">
+            <Grid IsVisible="{Binding IsVisible}"
+                  ColumnDefinitions="14,Auto,*,Auto"
+                  ColumnSpacing="6"
+                  Margin="0,1">
+                <Panel Grid.Column="0" Width="12" Height="12" VerticalAlignment="Center">
+                    <arc:ArcSpinner Width="10" Height="10" IsVisible="{Binding IsRunning}" VerticalAlignment="Center" />
+                    <TextBlock Text="✓" FontSize="11" Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                               IsVisible="{Binding IsCompleted}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock Text="✕" FontSize="11" Foreground="{arc:ArcDesignTokenResource Danger}"
+                               IsVisible="{Binding IsFailed}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Panel>
+                <TextBlock Grid.Column="1"
+                           Classes="tickerVerb"
+                           Classes.failed="{Binding IsFailed}"
+                           Text="{Binding Verb}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2"
+                           Classes="tickerTarget"
+                           Classes.thought="{Binding IsThought}"
+                           Classes.failed="{Binding IsFailed}"
+                           Text="{Binding Target}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3"
+                           IsVisible="{Binding HasStat}"
+                           Text="{Binding StatText}"
+                           FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                           FontSize="11"
+                           Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+
+        <!-- Scheme C: Fixed 3-slot sliding live ticker container (mounted ONLY while streaming & collapsed). -->
+        <DataTemplate DataType="ws:ConversationWorkTicker">
+            <ticker:WorkTickerViewport Margin="14,2,0,0" Spacing="1" />
+        </DataTemplate>
+
+        <!-- One pure-text step inside the expanded unified work area (zero card; lazy-mounts details on tap). -->
+        <DataTemplate DataType="ws:ConversationWorkStep">
+            <StackPanel Spacing="0">
+                <Button Classes="plainHit"
+                        Padding="0,4"
+                        IsHitTestVisible="{Binding CanExpand}"
+                        Command="{Binding $parent[arcm:Page].((vm:ConversationViewModel)DataContext).ToggleWorkStepCommand}"
+                        CommandParameter="{Binding}">
+                    <Grid ColumnDefinitions="14,*,Auto,Auto" ColumnSpacing="6">
+                        <Panel Grid.Column="0" Width="12" Height="12" VerticalAlignment="Center">
+                            <arc:ArcSpinner Width="10" Height="10" IsVisible="{Binding IsRunning}" VerticalAlignment="Center" />
+                            <TextBlock Classes="stepMark"
+                                       Classes.failed="{Binding IsFailed}"
+                                       IsVisible="{Binding !IsRunning}"
+                                       Text="{Binding StatusMark}" />
+                        </Panel>
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,*">
+                            <TextBlock Grid.Column="0"
+                                       Classes="stepVerb"
+                                       Classes.failed="{Binding IsFailed}"
+                                       IsVisible="{Binding HasVerb}"
+                                       Margin="0,0,6,0"
+                                       Text="{Binding Verb}"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1"
+                                       Classes="stepTarget"
+                                       Classes.thought="{Binding IsProse}"
+                                       Classes.failed="{Binding IsFailed}"
+                                       Text="{Binding Target}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Classes="diffAddedCount" Text="{Binding AddedText}" IsVisible="{Binding HasAdded}" />
+                            <TextBlock Classes="diffRemovedCount" Text="{Binding RemovedText}" IsVisible="{Binding HasRemoved}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="3"
+                                   IsVisible="{Binding HasMeta}"
+                                   Text="{Binding MetaText}"
+                                   FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                                   FontSize="11"
+                                   Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </Button>
+
+                <!-- Lazy pure-text detail pane: null when collapsed so zero detail controls exist until tapped. -->
+                <ContentControl Content="{Binding ExpandedDetail}">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate x:DataType="ws:ConversationWorkStep">
+                            <Border BorderBrush="{arc:ArcDesignTokenResource Border}"
+                                    BorderThickness="1,0,0,0"
+                                    Margin="14,1,0,6"
+                                    Padding="10,2,0,2">
+                                <StackPanel Spacing="4">
+                                    <!-- Thought pure-text prose -->
+                                    <TextBlock IsVisible="{Binding IsThought}"
+                                               Text="{Binding ThoughtText}"
+                                               Classes="secondary"
+                                               FontSize="12.5"
+                                               LineHeight="18"
+                                               TextWrapping="Wrap" />
+
+                                    <!-- Intermediate text step prose (folded into work area) -->
+                                    <TextBlock IsVisible="{Binding IsText}"
+                                               Text="{Binding NoteText}"
+                                               Classes="secondary"
+                                               FontSize="12.5"
+                                               LineHeight="18"
+                                               TextWrapping="Wrap" />
+
+                                    <!-- Plan pure-text checklist -->
+                                    <ItemsControl IsVisible="{Binding IsPlan}" ItemsSource="{Binding PlanItems}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Spacing="2" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="ws:ConversationPlanItem">
+                                                <Grid ColumnDefinitions="14,*" ColumnSpacing="6">
+                                                    <TextBlock Text="{Binding StatusMark}" FontSize="11.5"
+                                                               Foreground="{arc:ArcDesignTokenResource TextMuted}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Content}" FontSize="12.5"
+                                                               Classes="secondary" TextWrapping="Wrap" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <!-- Tool pure-text command, diff & output -->
+                                    <StackPanel IsVisible="{Binding IsTool}" Spacing="4">
+                                        <TextBlock IsVisible="{Binding HasCommand}"
+                                                   Classes="monoOutput"
+                                                   Text="{Binding CommandText}"
+                                                   TextWrapping="Wrap" />
+                                        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                      VerticalScrollBarVisibility="Disabled"
+                                                      IsVisible="{Binding Tool.HasDiff, FallbackValue=False}">
+                                            <ItemsControl ItemsSource="{Binding Tool.Diff}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="ws:ConversationDiffLine">
+                                                        <Border Classes="diffLine"
+                                                                Classes.added="{Binding IsAdded}"
+                                                                Classes.removed="{Binding IsRemoved}">
+                                                            <TextBlock Classes="diffText"
+                                                                       Classes.added="{Binding IsAdded}"
+                                                                       Classes.removed="{Binding IsRemoved}"
+                                                                       Text="{Binding Text}" />
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                        <TextBlock Classes="monoOutput"
+                                                   Text="{Binding Tool.Output}"
+                                                   TextWrapping="Wrap"
+                                                   IsVisible="{Binding Tool.HasOutput, FallbackValue=False}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </StackPanel>
+        </DataTemplate>
+    </arcm:Page.DataTemplates>
+
+    <arcm:Page.Header>
+        <common:SessionTopBar Name="TopBar" DataContext="{Binding WorkspaceMenu}" />
+    </arcm:Page.Header>
+
+    <!--
+        The composer sits inside the page content (not Page.Footer) so AvoidKeyboard shrinks the timeline and keeps the
+        composer directly above the keyboard, matching TerminalPage.axaml (K-A).
+    -->
+    <Grid RowDefinitions="*,Auto">
+        <!-- Timeline: pinned to the bottom until the person scrolls up. -->
+        <ScrollViewer Name="TimelineScroll"
+                      Grid.Row="0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      BringIntoViewOnFocusChange="False">
+            <StackPanel Margin="12,10,12,14" Spacing="12">
+                <TextBlock Name="EarlierNotice"
+                           Classes="muted"
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           Text="{l:MobileLangResource ConversationEarlier}"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           IsVisible="{Binding HasEarlier}" />
+
+                <Border Name="ErrorBanner" Classes="alertCard danger" IsVisible="{Binding HasError}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Name="ErrorBannerText"
+                                   Text="{Binding ErrorText}"
+                                   Foreground="{arc:ArcDesignTokenResource Danger}"
+                                   TextWrapping="Wrap" />
+                        <arcm:Button Name="ReloadButton"
+                                     Variant="Tinted"
+                                     HorizontalAlignment="Left"
+                                     Content="{l:MobileLangResource ConversationReconnect}"
+                                     Command="{Binding ReloadCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Name="EmptyNotice"
+                           Classes="muted"
+                           Text="{l:MobileLangResource ConversationEmpty}"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,32"
+                           IsVisible="{Binding IsEmpty}" />
+
+                <ItemsControl Name="Timeline" ItemsSource="{Binding Entries}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="14" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.DataTemplates>
+                        <!-- User message bubble (right-aligned) + optional attachment chips. -->
+                        <DataTemplate DataType="ws:ConversationUserEntry">
+                            <StackPanel HorizontalAlignment="Right" MaxWidth="310" Spacing="5">
+                                <Border Classes="userBubble" IsVisible="{Binding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                    <TextBlock Text="{Binding Text}"
+                                               Foreground="{arc:ArcDesignTokenResource AccentForeground}"
+                                               FontSize="14"
+                                               LineHeight="20"
+                                               TextWrapping="Wrap" />
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Attachments}"
+                                              HorizontalAlignment="Right"
+                                              IsVisible="{Binding HasAttachments}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border Classes="attachChip">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <arc:ArcGlyph Data="{StaticResource ClipGlyph}" Size="12"
+                                                                  Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                                                                  VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding}"
+                                                               Classes="secondary"
+                                                               FontSize="11.5"
+                                                               VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+
+                        <!-- Assistant turn (Scheme C): One unified zero-card pure-text Work Area + clean Markdown body. -->
+                        <DataTemplate DataType="ws:ConversationAssistantEntry">
+                            <StackPanel Spacing="8">
+                                <!-- Single Unified Pure-Text Work Area (collapsed to 1 line on finish; fixed 3-line ticker while running) -->
+                                <StackPanel IsVisible="{Binding HasWorkArea}" Spacing="2">
+                                    <Button Classes="plainHit"
+                                            Padding="0,4"
+                                            IsHitTestVisible="{Binding CanExpandWork}"
+                                            Command="{Binding $parent[arcm:Page].((vm:ConversationViewModel)DataContext).ToggleWorkCommand}"
+                                            CommandParameter="{Binding}">
+                                        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="6">
+                                            <Panel Grid.Column="0" VerticalAlignment="Center" IsVisible="{Binding CanExpandWork}">
+                                                <arc:ArcGlyph Data="{StaticResource ChevronRightGlyph}" Size="11"
+                                                              Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                                                              IsVisible="{Binding !IsWorkExpanded}" />
+                                                <arc:ArcGlyph Data="{StaticResource ChevronDownGlyph}" Size="11"
+                                                              Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                                                              IsVisible="{Binding IsWorkExpanded}" />
+                                            </Panel>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding WorkHeaderTitle}"
+                                                       FontSize="12.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                                                       VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2"
+                                                       IsVisible="{Binding HasWorkHeaderCounts}"
+                                                       Text="{Binding WorkHeaderCounts}"
+                                                       Classes="muted"
+                                                       FontSize="12"
+                                                       MaxLines="1"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="3"
+                                                       IsVisible="{Binding HasWorkFailures}"
+                                                       Text="{Binding WorkHeaderFailedText}"
+                                                       FontSize="12"
+                                                       FontWeight="Medium"
+                                                       Foreground="{arc:ArcDesignTokenResource Danger}"
+                                                       VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="4"
+                                                       IsVisible="{Binding HasDuration}"
+                                                       Text="{Binding Duration}"
+                                                       FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                                                       FontSize="11.5"
+                                                       Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                                                       VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Button>
+
+                                    <!-- Scheme C fixed 3-line sliding pure-text ticker (null & unmounted on finish or expand) -->
+                                    <ContentControl Content="{Binding LiveTicker}" />
+
+                                    <!-- Lazy-mounted pure-text step log (null & unmounted when collapsed) -->
+                                    <Border IsVisible="{Binding IsWorkExpanded}"
+                                            BorderBrush="{arc:ArcDesignTokenResource Border}"
+                                            BorderThickness="1.5,0,0,0"
+                                            Margin="5,2,0,2"
+                                            Padding="10,1,0,1">
+                                        <ItemsControl ItemsSource="{Binding ExpandedWorkSteps}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Spacing="1" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Clean Markdown body blocks directly below the unified work area. -->
+                                <ItemsControl ItemsSource="{Binding Blocks}" IsVisible="{Binding HasText}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Spacing="6" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="ws:ConversationTextBlock">
+                                            <Panel>
+                                                <TextBlock Text="{Binding Text}"
+                                                           FontSize="14"
+                                                           LineHeight="21"
+                                                           TextWrapping="Wrap"
+                                                           IsVisible="{Binding IsParagraph}" />
+                                                <TextBlock Text="{Binding Text}"
+                                                           FontSize="15"
+                                                           FontWeight="SemiBold"
+                                                           LineHeight="22"
+                                                           Margin="0,4,0,0"
+                                                           TextWrapping="Wrap"
+                                                           IsVisible="{Binding IsHeading}" />
+                                                <Grid ColumnDefinitions="Auto,*"
+                                                      ColumnSpacing="6"
+                                                      Margin="4,0,0,0"
+                                                      IsVisible="{Binding IsListItem}">
+                                                    <TextBlock Text="{Binding Marker}"
+                                                               Classes="secondary"
+                                                               FontSize="14"
+                                                               FontWeight="SemiBold"
+                                                               LineHeight="21" />
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding Text}"
+                                                               FontSize="14"
+                                                               LineHeight="21"
+                                                               TextWrapping="Wrap" />
+                                                </Grid>
+                                                <Border BorderThickness="2,0,0,0"
+                                                        BorderBrush="{arc:ArcDesignTokenResource Accent}"
+                                                        Padding="10,2,0,2"
+                                                        IsVisible="{Binding IsQuote}">
+                                                    <TextBlock Text="{Binding Text}"
+                                                               Classes="secondary"
+                                                               FontSize="13.5"
+                                                               LineHeight="20"
+                                                               TextWrapping="Wrap" />
+                                                </Border>
+                                                <Border Classes="codeBlock" IsVisible="{Binding IsCode}">
+                                                    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                                  VerticalScrollBarVisibility="Disabled">
+                                                        <TextBlock Classes="codeText" Text="{Binding Text}" />
+                                                    </ScrollViewer>
+                                                </Border>
+                                            </Panel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Lightweight pure-text error line (zero card). -->
+                                <Border BorderThickness="2,0,0,0"
+                                        BorderBrush="{arc:ArcDesignTokenResource Danger}"
+                                        Padding="10,2,0,2"
+                                        IsVisible="{Binding HasError}">
+                                    <TextBlock Text="{Binding ErrorText}"
+                                               Foreground="{arc:ArcDesignTokenResource Danger}"
+                                               FontSize="13"
+                                               TextWrapping="Wrap" />
+                                </Border>
+
+                                <!-- Duration shown standalone only for pure-text turns with zero work steps. -->
+                                <TextBlock Text="{Binding Duration}"
+                                           Classes="muted"
+                                           FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                                           FontSize="11.5"
+                                           IsVisible="{Binding ShowStandaloneDuration}" />
+                            </StackPanel>
+                        </DataTemplate>
+
+                        <!-- Permission prompt: lightweight left-accent strip, collapses to resolved text once answered. -->
+                        <DataTemplate DataType="ws:ConversationPermissionEntry">
+                            <Border Classes="permStrip" Classes.resolved="{Binding IsResolved}">
+                                <StackPanel Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <TextBlock Grid.Column="0"
+                                                   Classes="permTitle"
+                                                   Text="{Binding Title}"
+                                                   TextWrapping="Wrap"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1"
+                                                   FontSize="12"
+                                                   Foreground="{arc:ArcDesignTokenResource Success}"
+                                                   Text="{Binding ResolvedText}"
+                                                   IsVisible="{Binding IsResolved}"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <TextBlock Classes="monoOutput"
+                                               Text="{Binding Detail}"
+                                               TextWrapping="Wrap"
+                                               IsVisible="{Binding HasDetail}" />
+
+                                    <TextBlock Text="{Binding Warning}"
+                                               Foreground="{arc:ArcDesignTokenResource Danger}"
+                                               FontSize="12"
+                                               TextWrapping="Wrap"
+                                               IsVisible="{Binding HasWarning}" />
+
+                                    <ItemsControl ItemsSource="{Binding Options}"
+                                                  IsVisible="{Binding !IsResolved}"
+                                                  IsEnabled="{Binding IsOpen}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="6" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="ws:ConversationPermissionOption">
+                                                <arcm:Button Classes="permOption"
+                                                             Classes.allow="{Binding IsAllow}"
+                                                             Classes.reject="{Binding IsReject}"
+                                                             Content="{Binding Label}"
+                                                             Command="{Binding $parent[arcm:Page].((vm:ConversationViewModel)DataContext).RespondCommand}"
+                                                             CommandParameter="{Binding}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+
+                        <!-- Question prompt: lightweight left-accent strip, single/multi-select choices, submit. -->
+                        <DataTemplate DataType="ws:ConversationQuestionEntry">
+                            <Border Classes="questionStrip" Classes.resolved="{Binding IsResolved}">
+                                <StackPanel Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding Title}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1"
+                                                   FontSize="12"
+                                                   Foreground="{arc:ArcDesignTokenResource Success}"
+                                                   Text="{Binding ResolvedText}"
+                                                   IsVisible="{Binding IsResolved}"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <ItemsControl ItemsSource="{Binding Fields}"
+                                                  IsVisible="{Binding !IsResolved}"
+                                                  IsEnabled="{Binding IsOpen}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Spacing="10" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="ws:ConversationQuestionField">
+                                                <StackPanel Spacing="6">
+                                                    <TextBlock Text="{Binding Prompt}"
+                                                               Classes="fieldLabel"
+                                                               Margin="0"
+                                                               TextWrapping="Wrap"
+                                                               IsVisible="{Binding HasPrompt}" />
+                                                    <ItemsControl ItemsSource="{Binding Choices}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <StackPanel Spacing="6" />
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="ws:ConversationChoice">
+                                                                <Button Classes="choiceRow"
+                                                                        Classes.selected="{Binding IsSelected}"
+                                                                        Command="{Binding $parent[arcm:Page].((vm:ConversationViewModel)DataContext).ToggleChoiceCommand}"
+                                                                        CommandParameter="{Binding}">
+                                                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                                                        <Border Classes="choiceMark" Classes.selected="{Binding IsSelected}">
+                                                                            <arc:ArcGlyph Data="{x:Static arc:ArcIcons.Check}" Size="11"
+                                                                                          Foreground="{arc:ArcDesignTokenResource AccentForeground}"
+                                                                                          HorizontalAlignment="Center"
+                                                                                          VerticalAlignment="Center"
+                                                                                          IsVisible="{Binding IsSelected}" />
+                                                                        </Border>
+                                                                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                                                            <TextBlock Text="{Binding Label}"
+                                                                                       FontSize="13.5"
+                                                                                       FontWeight="SemiBold"
+                                                                                       TextWrapping="Wrap" />
+                                                                            <TextBlock Text="{Binding Detail}"
+                                                                                       Classes="secondary"
+                                                                                       FontSize="12"
+                                                                                       TextWrapping="Wrap"
+                                                                                       IsVisible="{Binding HasDetail}" />
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Button>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <arcm:TextField Text="{Binding FreeText, Mode=TwoWay}"
+                                                                    PlaceholderText="{l:MobileLangResource ConversationFreeText}"
+                                                                    IsVisible="{Binding AllowFreeText}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <arcm:Button Variant="Filled"
+                                                 HorizontalAlignment="Stretch"
+                                                 HorizontalContentAlignment="Center"
+                                                 Content="{l:MobileLangResource ConversationSubmit}"
+                                                 Command="{Binding $parent[arcm:Page].((vm:ConversationViewModel)DataContext).SubmitQuestionCommand}"
+                                                 CommandParameter="{Binding}"
+                                                 IsVisible="{Binding !IsResolved}"
+                                                 IsEnabled="{Binding IsOpen}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.DataTemplates>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Bottom composer: option chips + queued badge, prompt field, stop & send buttons. -->
+        <Border Name="ComposerBar" Grid.Row="1" Classes="bar" Padding="10,8">
+            <StackPanel Spacing="8">
+                <ScrollViewer HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Disabled"
+                              IsVisible="{Binding ShowComposerTopRow}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Name="ModelChip"
+                                Classes="optionChip"
+                                IsVisible="{Binding Composer.HasModels}"
+                                Command="{Binding OpenModelPickerCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="{Binding Composer.ModelLabel}"
+                                           Classes="secondary"
+                                           FontSize="12"
+                                           VerticalAlignment="Center" />
+                                <arc:ArcGlyph Data="{StaticResource ChevronDownGlyph}" Size="11"
+                                              Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                                              VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Name="ModeChip"
+                                Classes="optionChip"
+                                IsVisible="{Binding Composer.HasModes}"
+                                Command="{Binding OpenModePickerCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="{Binding Composer.ModeLabel}"
+                                           Classes="secondary"
+                                           FontSize="12"
+                                           VerticalAlignment="Center" />
+                                <arc:ArcGlyph Data="{StaticResource ChevronDownGlyph}" Size="11"
+                                              Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                                              VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Name="EffortChip"
+                                Classes="optionChip"
+                                IsVisible="{Binding Composer.HasEfforts}"
+                                Command="{Binding OpenEffortPickerCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="{Binding Composer.EffortLabel}"
+                                           Classes="secondary"
+                                           FontSize="12"
+                                           VerticalAlignment="Center" />
+                                <arc:ArcGlyph Data="{StaticResource ChevronDownGlyph}" Size="11"
+                                              Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                                              VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Border Name="QueuedBadge" Classes="pill working" IsVisible="{Binding HasQueued}">
+                            <TextBlock Name="QueuedText" Text="{Binding QueuedText}" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <arcm:TextField Name="PromptField"
+                                    Grid.Column="0"
+                                    Text="{Binding PromptText, Mode=TwoWay}"
+                                    PlaceholderText="{l:MobileLangResource ConversationPlaceholder}"
+                                    VerticalAlignment="Center" />
+                    <arcm:IconButton Name="StopButton"
+                                     Grid.Column="1"
+                                     Variant="Tinted"
+                                     Icon="{StaticResource StopGlyph}"
+                                     Command="{Binding CancelCommand}"
+                                     IsVisible="{Binding CanStop}"
+                                     AutomationProperties.Name="{l:MobileLangResource ConversationStop}" />
+                    <arcm:IconButton Name="SendButton"
+                                     Grid.Column="2"
+                                     Variant="Filled"
+                                     Icon="{x:Static arc:ArcIcons.ArrowUp}"
+                                     Command="{Binding SendCommand}"
+                                     IsEnabled="{Binding CanSend}"
+                                     AutomationProperties.Name="{l:MobileLangResource Send}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+
+    <arcm:Page.Overlay>
+        <Panel>
+            <arcm:ActionSheet Name="OptionSheet" CancelText="{l:MobileLangResource Cancel}" />
+            <common:SessionWorkspaceOverlay Name="WorkspaceOverlay" DataContext="{Binding WorkspaceMenu}" />
+        </Panel>
+    </arcm:Page.Overlay>
+</arcm:Page>

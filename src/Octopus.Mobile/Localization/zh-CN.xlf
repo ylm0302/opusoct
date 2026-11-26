@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone app's text in zh-CN: each unit's target translates its source; a missing unit fails the build (ARCF021). -->
+<xliff version="2.1" srcLang="en-US" trgLang="zh-CN" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="Octopus.Mobile.Localization.MobileLangResourceKind">
+    <unit id="Hosts"><segment><source>Hosts</source><target state="translated">主机</target></segment></unit>
+    <unit id="HostsOnline"><segment><source>Online</source><target state="translated">在线</target></segment></unit>
+    <unit id="HostsOffline"><segment><source>Offline</source><target state="translated">离线</target></segment></unit>
+    <unit id="HostsNotPaired"><segment><source>Not paired yet</source><target state="translated">还没配对</target></segment></unit>
+    <unit id="HostsEmpty"><segment><source>No computer of this account is running Octopus with remote access on.</source><target state="translated">这个账号下还没有开启远程访问的电脑。</target></segment></unit>
+    <unit id="LinkLan"><segment><source>Local network</source><target state="translated">局域网</target></segment></unit>
+    <unit id="LinkRelay"><segment><source>Relay</source><target state="translated">中转</target></segment></unit>
+    <unit id="LinkOffline"><segment><source>Offline</source><target state="translated">离线</target></segment></unit>
+    <unit id="ProjectCount"><segment><source>{0} projects</source><target state="translated">{0} 个项目</target></segment></unit>
+    <unit id="LastSeen"><segment><source>Last online: {0}</source><target state="translated">上次在线：{0}</target></segment></unit>
+    <unit id="Pair"><segment><source>Pair</source><target state="translated">配对</target></segment></unit>
+    <unit id="Idle"><segment><source>Idle</source><target state="translated">空闲</target></segment></unit>
+    <unit id="WaitingCount"><segment><source>{0} waiting</source><target state="translated">{0} 等你</target></segment></unit>
+    <unit id="WorkingCount"><segment><source>{0} working</source><target state="translated">{0} 工作中</target></segment></unit>
+    <unit id="ErrorCount"><segment><source>{0} failed</source><target state="translated">{0} 出错</target></segment></unit>
+    <unit id="StatusWaiting"><segment><source>Waiting</source><target state="translated">等你</target></segment></unit>
+    <unit id="StatusWorking"><segment><source>Working</source><target state="translated">工作中</target></segment></unit>
+    <unit id="StatusError"><segment><source>Failed</source><target state="translated">出错</target></segment></unit>
+    <unit id="Account"><segment><source>Account</source><target state="translated">账号</target></segment></unit>
+    <unit id="SignOut"><segment><source>Sign out</source><target state="translated">退出登录</target></segment></unit>
+    <unit id="Cancel"><segment><source>Cancel</source><target state="translated">取消</target></segment></unit>
+    <unit id="Back"><segment><source>Back</source><target state="translated">返回</target></segment></unit>
+    <unit id="HostEmpty"><segment><source>This computer has no projects yet.</source><target state="translated">这台主机上还没有项目。</target></segment></unit>
+    <unit id="NewSession"><segment><source>New</source><target state="translated">新建</target></segment></unit>
+    <unit id="NewSessionProject"><segment><source>Project</source><target state="translated">项目</target></segment></unit>
+    <unit id="NewSessionKind"><segment><source>Run</source><target state="translated">运行</target></segment></unit>
+    <unit id="NewSessionModel"><segment><source>Model</source><target state="translated">模型</target></segment></unit>
+    <unit id="NewSessionModelDefault"><segment><source>Agent default</source><target state="translated">智能体默认</target></segment></unit>
+    <unit id="NewSessionEffort"><segment><source>Effort</source><target state="translated">强度</target></segment></unit>
+    <unit id="NewSessionPrompt"><segment><source>Prompt</source><target state="translated">提示词</target></segment></unit>
+    <unit id="NewSessionPromptPlaceholder"><segment><source>What should it do?</source><target state="translated">让它做什么…</target></segment></unit>
+    <unit id="NewSessionStart"><segment><source>Start</source><target state="translated">启动</target></segment></unit>
+    <unit id="Terminal"><segment><source>Terminal</source><target state="translated">终端</target></segment></unit>
+    <unit id="SizeOwnedBy"><segment><source>{0}×{1} · sized by {2}</source><target state="translated">{0}×{1} · 尺寸由 {2} 决定</target></segment></unit>
+    <unit id="SizeFitted"><segment><source>{0}×{1} · fitted to this phone</source><target state="translated">{0}×{1} · 已适应手机</target></segment></unit>
+    <unit id="FitToPhone"><segment><source>Fit to phone</source><target state="translated">适应手机</target></segment></unit>
+    <unit id="ReturnSize"><segment><source>Give size back</source><target state="translated">交还尺寸</target></segment></unit>
+    <unit id="FitAndType"><segment><source>Fit to phone and type</source><target state="translated">适应手机并输入</target></segment></unit>
+    <unit id="ReplyPlaceholder"><segment><source>Reply…</source><target state="translated">回复…</target></segment></unit>
+    <unit id="Send"><segment><source>Send</source><target state="translated">发送</target></segment></unit>
+    <unit id="UseKeyboard"><segment><source>Type into the terminal</source><target state="translated">直接输入到终端</target></segment></unit>
+    <unit id="UseComposer"><segment><source>Write a message</source><target state="translated">用输入框</target></segment></unit>
+    <unit id="SignInTitle"><segment><source>Sign in to Octopus</source><target state="translated">登录 Octopus</target></segment></unit>
+    <unit id="SignInHint"><segment><source>Sign in in the browser and confirm this code</source><target state="translated">在浏览器里登录，并确认下面这个码</target></segment></unit>
+    <unit id="SignInOpenBrowser"><segment><source>Open browser</source><target state="translated">打开浏览器</target></segment></unit>
+    <unit id="SignInWaiting"><segment><source>Waiting for confirmation</source><target state="translated">等待确认</target></segment></unit>
+    <unit id="PairingTitle"><segment><source>Pair</source><target state="translated">配对</target></segment></unit>
+    <unit id="PairingHint"><segment><source>Check that the computer shows the same number, then choose Allow on the computer.</source><target state="translated">确认主机上显示的是同一个数字，然后在主机上点“允许”。</target></segment></unit>
+    <unit id="PairingWaiting"><segment><source>Waiting for the computer</source><target state="translated">等待主机确认</target></segment></unit>
+    <unit id="PairingFailed"><segment><source>The computer did not allow this phone.</source><target state="translated">主机没有允许这台手机。</target></segment></unit>
+    <unit id="SignInServer"><segment><source>Service address</source><target state="translated">服务地址</target></segment></unit>
+    <unit id="SignInServerHint"><segment><source>Enter the address of the Octopus service your computers are signed in to.</source><target state="translated">填写你的电脑登录的那个 Octopus 服务的地址。</target></segment></unit>
+    <unit id="SignInStart"><segment><source>Sign in</source><target state="translated">登录</target></segment></unit>
+    <unit id="SignInStarting"><segment><source>Contacting the service</source><target state="translated">正在联系服务</target></segment></unit>
+    <unit id="SignInFailed"><segment><source>Sign-in could not start: {0}</source><target state="translated">没能开始登录：{0}</target></segment></unit>
+    <unit id="SignInDenied"><segment><source>The sign-in was refused in the browser.</source><target state="translated">登录在浏览器里被拒绝了。</target></segment></unit>
+    <unit id="SignInExpired"><segment><source>The code was not confirmed in time. Sign in again.</source><target state="translated">代码没有在有效期内确认，请重新登录。</target></segment></unit>
+    <unit id="SignInLost"><segment><source>The service could not be reached any more. Sign in again.</source><target state="translated">联系不上服务了，请重新登录。</target></segment></unit>
+    <unit id="SignInEnded"><segment><source>This phone is no longer signed in (it was removed from the account, or signed out elsewhere). Sign in again.</source><target state="translated">这台手机的登录已经失效（被从账号里移除，或在别处退出）。请重新登录。</target></segment></unit>
+    <unit id="PairingContacting"><segment><source>Reaching the computer</source><target state="translated">正在联系主机</target></segment></unit>
+    <unit id="PairingNotOpen"><segment><source>The computer is not accepting new devices. On it, open Settings → Remote access and choose "Start pairing", then try again.</source><target state="translated">那台电脑现在不接受新设备。在它上面打开 设置 → 远程访问，点“开始配对”，再试一次。</target></segment></unit>
+    <unit id="PairingUnreachable"><segment><source>The computer could not be reached.</source><target state="translated">连不上那台电脑。</target></segment></unit>
+    <unit id="WelcomeTagline"><segment><source>Work with the terminals and coding agents on your computers, from your phone</source><target state="translated">在手机上操作你电脑里的终端和编码智能体</target></segment></unit>
+    <unit id="OtherWays"><segment><source>Other ways to connect</source><target state="translated">其他连接方式</target></segment></unit>
+    <unit id="UseLocal"><segment><source>Local network</source><target state="translated">局域网直连</target></segment></unit>
+    <unit id="UseLocalHint"><segment><source>No account: connect to computers on the same network</source><target state="translated">不登录，连接同一网络里的电脑</target></segment></unit>
+    <unit id="UseCustom"><segment><source>Custom service</source><target state="translated">自定义服务</target></segment></unit>
+    <unit id="UseCustomHint"><segment><source>Sign in to an Octopus Server you host yourself</source><target state="translated">登录你自己部署的 Octopus Server</target></segment></unit>
+    <unit id="AddHost"><segment><source>Add a computer</source><target state="translated">添加电脑</target></segment></unit>
+    <unit id="AddHostHint"><segment><source>On the computer, open Octopus Settings → Remote access and choose "Start pairing".</source><target state="translated">在电脑上打开 Octopus 的 设置 → 远程访问，点“开始配对”。</target></segment></unit>
+    <unit id="AddHostTarget"><segment><source>Address or pairing link</source><target state="translated">地址或配对链接</target></segment></unit>
+    <unit id="AddHostConnect"><segment><source>Connect</source><target state="translated">连接</target></segment></unit>
+    <unit id="AddHostLinkHint"><segment><source>Paste the pairing link the computer shows (octopus://pair?…) to skip comparing the number.</source><target state="translated">粘贴电脑上显示的配对链接（octopus://pair?…）可以免去核对数字这一步。</target></segment></unit>
+    <unit id="AddHostNotAnAddress"><segment><source>This is neither an address nor a pairing link.</source><target state="translated">这不是一个地址，也不是配对链接。</target></segment></unit>
+    <unit id="NotSignedIn"><segment><source>Not signed in</source><target state="translated">未登录</target></segment></unit>
+    <unit id="LeaveLocal"><segment><source>Leave local network mode</source><target state="translated">退出局域网模式</target></segment></unit>
+    <unit id="HostsEmptyLocal"><segment><source>No computer added yet.</source><target state="translated">还没有添加电脑。</target></segment></unit>
+    <unit id="WorkspaceSection"><segment><source>Workspace</source><target state="translated">工作区</target></segment></unit>
+    <unit id="WorkspaceDefault"><segment><source>Default</source><target state="translated">默认</target></segment></unit>
+    <unit id="WorkspaceDefaultTitle"><segment><source>Default folder</source><target state="translated">默认目录</target></segment></unit>
+    <unit id="WorkspaceNewBranch"><segment><source>New branch workspace</source><target state="translated">新建分支工作区</target></segment></unit>
+    <unit id="WorkspaceNewBranchShort"><segment><source>New branch</source><target state="translated">新分支</target></segment></unit>
+    <unit id="WorkspaceEmpty"><segment><source>No sessions yet</source><target state="translated">暂无会话</target></segment></unit>
+    <unit id="WorkspaceModeNew"><segment><source>New branch</source><target state="translated">新建分支</target></segment></unit>
+    <unit id="WorkspaceModeExisting"><segment><source>Existing branch</source><target state="translated">复用分支</target></segment></unit>
+    <unit id="WorkspaceBaseBranch"><segment><source>Base branch</source><target state="translated">基于分支</target></segment></unit>
+    <unit id="WorkspaceBranchName"><segment><source>Branch name</source><target state="translated">分支名称</target></segment></unit>
+    <unit id="WorkspaceBranchNamePlaceholder"><segment><source>feat/my-feature</source><target state="translated">feat/my-feature</target></segment></unit>
+    <unit id="WorkspaceExistingBranch"><segment><source>Branch</source><target state="translated">选择分支</target></segment></unit>
+    <unit id="WorkspaceExistingBranchEmpty"><segment><source>No unoccupied branches available</source><target state="translated">没有可复用的空闲分支</target></segment></unit>
+    <unit id="WorkspacePathPreview"><segment><source>Worktree path: {0}</source><target state="translated">工作区路径：{0}</target></segment></unit>
+    <unit id="WorkspaceTaskSection"><segment><source>Link task (optional)</source><target state="translated">关联任务（可选）</target></segment></unit>
+    <unit id="WorkspaceTaskNone"><segment><source>None</source><target state="translated">不绑定</target></segment></unit>
+    <unit id="WorkspaceTaskIssue"><segment><source>Issue</source><target state="translated">Issue</target></segment></unit>
+    <unit id="WorkspaceTaskPr"><segment><source>PR</source><target state="translated">PR</target></segment></unit>
+    <unit id="WorkspaceTaskNote"><segment><source>Note</source><target state="translated">备注</target></segment></unit>
+    <unit id="WorkspaceTaskPicker"><segment><source>Select item</source><target state="translated">选择条目</target></segment></unit>
+    <unit id="WorkspaceTaskPickerPlaceholder"><segment><source>Choose from host</source><target state="translated">从主机选择</target></segment></unit>
+    <unit id="WorkspaceTaskLoading"><segment><source>Loading from host…</source><target state="translated">正在从主机加载…</target></segment></unit>
+    <unit id="WorkspaceTaskGhUnavailable"><segment><source>gh CLI not available on host</source><target state="translated">主机未检测到 gh CLI</target></segment></unit>
+    <unit id="WorkspaceTaskEmpty"><segment><source>No open items found</source><target state="translated">暂无打开的条目</target></segment></unit>
+    <unit id="WorkspaceTaskNotePlaceholder"><segment><source>Task title or note</source><target state="translated">任务标题或备注</target></segment></unit>
+    <unit id="WorkspaceTaskUrlPlaceholder"><segment><source>Link URL (optional)</source><target state="translated">关联链接（可选）</target></segment></unit>
+    <unit id="WorkspaceTaskInjectPrompt"><segment><source>Include task context in initial prompt</source><target state="translated">将任务信息写入首条提示词</target></segment></unit>
+    <unit id="WorkspaceBranchNameRequired"><segment><source>Enter or select a branch name.</source><target state="translated">请填写或选择一个分支名称。</target></segment></unit>
+    <unit id="WorkspaceUnsupportedHost"><segment><source>Update Octopus on the host to create branch workspaces.</source><target state="translated">请更新主机上的 Octopus 以创建分支工作区。</target></segment></unit>
+    <unit id="TabActivity"><segment><source>Activity</source><target state="translated">动态</target></segment></unit>
+    <unit id="TabActivityBadge"><segment><source>Activity ({0})</source><target state="translated">动态 ({0})</target></segment></unit>
+    <unit id="TabHosts"><segment><source>Computers</source><target state="translated">电脑</target></segment></unit>
+    <unit id="TabMe"><segment><source>Me</source><target state="translated">我的</target></segment></unit>
+    <unit id="SignInWithOfficial"><segment><source>Sign in with {0}</source><target state="translated">使用 {0} 登录</target></segment></unit>
+    <unit id="SignInSheetTitle"><segment><source>Confirm in browser</source><target state="translated">浏览器确认登录</target></segment></unit>
+    <unit id="SignInCopyCode"><segment><source>Copy code</source><target state="translated">复制验证码</target></segment></unit>
+    <unit id="SignInCodeCopied"><segment><source>Copied</source><target state="translated">已复制</target></segment></unit>
+    <unit id="WelcomeFeatureAttention"><segment><source>Instant attention inbox when an agent waits for you</source><target state="translated">智能体等待确认时实时置顶提醒</target></segment></unit>
+    <unit id="WelcomeFeatureRelay"><segment><source>Encrypted remote relay via {0} out of the box</source><target state="translated">默认通过 {0} 加密中继跨网访问</target></segment></unit>
+    <unit id="WelcomeFeatureRelayGeneric"><segment><source>Encrypted relay to reach your computers from anywhere</source><target state="translated">端到端加密中继，离开局域网也能继续工作</target></segment></unit>
+    <unit id="WelcomeFeatureLocal"><segment><source>Direct local network access, works without an account</source><target state="translated">同局域网自动直连，不登录也能直接使用</target></segment></unit>
+    <unit id="ActivityWaitingHeader"><segment><source>Needs attention</source><target state="translated">等你确认</target></segment></unit>
+    <unit id="ActivityWorkingHeader"><segment><source>Working</source><target state="translated">运行中</target></segment></unit>
+    <unit id="ActivityQuickHostsHeader"><segment><source>Online computers</source><target state="translated">在线电脑</target></segment></unit>
+    <unit id="ActivityAllClearTitle"><segment><source>All caught up</source><target state="translated">全部就绪</target></segment></unit>
+    <unit id="ActivityAllClearHint"><segment><source>No agents are waiting or running right now.</source><target state="translated">当前没有等待确认或运行中的智能体。</target></segment></unit>
+    <unit id="UpgradeBannerTitle"><segment><source>Local network only</source><target state="translated">仅局域网模式</target></segment></unit>
+    <unit id="UpgradeBannerHint"><segment><source>Sign in to {0} to reach your computers away from home.</source><target state="translated">登录 {0} 后，离开 Wi-Fi 也能远程访问电脑。</target></segment></unit>
+    <unit id="UpgradeBannerHintGeneric"><segment><source>Sign in to reach your computers over a relay.</source><target state="translated">登录后可通过中继跨网访问你的电脑。</target></segment></unit>
+    <unit id="MeStatusOnline"><segment><source>Relay online</source><target state="translated">中继在线</target></segment></unit>
+    <unit id="MeStatusLocal"><segment><source>Local only</source><target state="translated">仅局域网</target></segment></unit>
+    <unit id="MeHostSummary"><segment><source>{0} · {1} online</source><target state="translated">{0} · {1} 台在线</target></segment></unit>
+    <unit id="MeSectionAccount"><segment><source>Account &amp; connection</source><target state="translated">账号与连接服务</target></segment></unit>
+    <unit id="MeManageWeb"><segment><source>Manage account &amp; devices</source><target state="translated">管理账号与已授权设备</target></segment></unit>
+    <unit id="MeSwitchCustom"><segment><source>Switch to custom server</source><target state="translated">切换自建中继服务器</target></segment></unit>
+    <unit id="MeSwitchCustomHint"><segment><source>Connect to a self-hosted Octopus Server</source><target state="translated">连接你自己部署的 Octopus Server</target></segment></unit>
+    <unit id="MeSignInCardTitle"><segment><source>Sign in to Octopus</source><target state="translated">登录 Octopus 账号</target></segment></unit>
+    <unit id="MeSignInCardHint"><segment><source>Discover your computers automatically and reach them through an encrypted relay.</source><target state="translated">登录后自动发现账号下电脑并通过加密中继跨网访问。</target></segment></unit>
+    <unit id="TabMeUpdate"><segment><source>Me •</source><target state="translated">我的 •</target></segment></unit>
+    <unit id="MeSectionAbout"><segment><source>About</source><target state="translated">关于</target></segment></unit>
+    <unit id="UpdateRowTitle"><segment><source>App updates</source><target state="translated">检查更新</target></segment></unit>
+    <unit id="UpdateNotes"><segment><source>What's new</source><target state="translated">查看更新说明</target></segment></unit>
+    <unit id="UpdateCurrent"><segment><source>Version {0}</source><target state="translated">当前版本 {0}</target></segment></unit>
+    <unit id="UpdateDevBuild"><segment><source>Version {0} (development build, no updates)</source><target state="translated">当前版本 {0}（开发版本，不检查更新）</target></segment></unit>
+    <unit id="UpdateChecking"><segment><source>Checking for updates…</source><target state="translated">正在检查更新…</target></segment></unit>
+    <unit id="UpdateUpToDate"><segment><source>Version {0} is the latest</source><target state="translated">{0} 已是最新版本</target></segment></unit>
+    <unit id="UpdateAvailable"><segment><source>Version {0} is available</source><target state="translated">发现新版本 {0}</target></segment></unit>
+    <unit id="UpdateDownloading"><segment><source>Downloading… {0}%</source><target state="translated">正在下载… {0}%</target></segment></unit>
+    <unit id="UpdateReady"><segment><source>Version {0} is downloaded: tap to install</source><target state="translated">{0} 已下载，点按安装</target></segment></unit>
+    <unit id="UpdateActionDownload"><segment><source>Update</source><target state="translated">更新</target></segment></unit>
+    <unit id="UpdateActionInstall"><segment><source>Install</source><target state="translated">安装</target></segment></unit>
+    <unit id="UpdateFailedNetwork"><segment><source>Could not reach the update service. Tap to try again.</source><target state="translated">连不上更新服务，点按重试。</target></segment></unit>
+    <unit id="UpdateFailedBusy"><segment><source>The update service is busy. Try again later.</source><target state="translated">更新服务繁忙，请稍后再试。</target></segment></unit>
+    <unit id="UpdateFailedIntegrity"><segment><source>The download did not match the signed release and was discarded. Tap to try again.</source><target state="translated">下载的文件与签名的版本不符，已丢弃。点按重试。</target></segment></unit>
+    <unit id="UpdateFailedDisk"><segment><source>Not enough storage for the update. Tap to try again.</source><target state="translated">存储空间不足，无法保存更新。点按重试。</target></segment></unit>
+    <unit id="UpdateFailedInstall"><segment><source>The installer could not be opened: {0}</source><target state="translated">无法打开系统安装器：{0}</target></segment></unit>
+    <unit id="More"><segment><source>More</source><target state="translated">更多</target></segment></unit>
+    <unit id="SessionOpen"><segment><source>Open</source><target state="translated">打开</target></segment></unit>
+    <unit id="SessionRename"><segment><source>Rename</source><target state="translated">重命名</target></segment></unit>
+    <unit id="SessionRenamePlaceholder"><segment><source>Session name</source><target state="translated">会话名称</target></segment></unit>
+    <unit id="SessionRenameHint"><segment><source>Leave it empty to go back to the default name.</source><target state="translated">留空则恢复默认名称。</target></segment></unit>
+    <unit id="Save"><segment><source>Save</source><target state="translated">保存</target></segment></unit>
+    <unit id="SessionRestart"><segment><source>Restart program</source><target state="translated">重启程序</target></segment></unit>
+    <unit id="SessionRestarted"><segment><source>Restarted on the computer</source><target state="translated">已在电脑上重启</target></segment></unit>
+    <unit id="SessionDuplicate"><segment><source>Open another like it</source><target state="translated">用相同设置再开一个</target></segment></unit>
+    <unit id="SessionDetails"><segment><source>Session details</source><target state="translated">会话详情</target></segment></unit>
+    <unit id="SessionClose"><segment><source>Close session</source><target state="translated">关闭会话</target></segment></unit>
+    <unit id="SessionCloseTitle"><segment><source>Close “{0}”?</source><target state="translated">关闭“{0}”？</target></segment></unit>
+    <unit id="SessionCloseMessage"><segment><source>Its program on the computer ends. This cannot be undone.</source><target state="translated">主机上的程序会结束，这一步不能撤销。</target></segment></unit>
+    <unit id="SessionOpenTerminal"><segment><source>Open terminal</source><target state="translated">打开终端</target></segment></unit>
+    <unit id="FontLarger"><segment><source>Larger text</source><target state="translated">放大字号</target></segment></unit>
+    <unit id="FontSmaller"><segment><source>Smaller text</source><target state="translated">缩小字号</target></segment></unit>
+    <unit id="DetailHost"><segment><source>Computer</source><target state="translated">电脑</target></segment></unit>
+    <unit id="DetailProject"><segment><source>Project</source><target state="translated">项目</target></segment></unit>
+    <unit id="DetailAgent"><segment><source>Agent</source><target state="translated">智能体</target></segment></unit>
+    <unit id="DetailModel"><segment><source>Model</source><target state="translated">模型</target></segment></unit>
+    <unit id="DetailSurface"><segment><source>Runs as</source><target state="translated">运行方式</target></segment></unit>
+    <unit id="DetailStatus"><segment><source>Status</source><target state="translated">状态</target></segment></unit>
+    <unit id="SurfaceGui"><segment><source>GUI conversation</source><target state="translated">GUI 对话</target></segment></unit>
+    <unit id="GuiBadge"><segment><source>GUI</source><target state="translated">GUI</target></segment></unit>
+    <unit id="GuiNotice"><segment><source>This agent runs as a GUI conversation on the computer. The Octopus there is too old to show it on the phone: update it there. You can still rename or close it here.</source><target state="translated">这个智能体在电脑上以 GUI 对话方式运行。电脑上的 Octopus 版本太旧，手机上打不开这个对话，请先在电脑上更新。仍然可以在这里重命名或关闭它。</target></segment></unit>
+    <unit id="NewProject"><segment><source>New project</source><target state="translated">新建项目</target></segment></unit>
+    <unit id="NewSessionAction"><segment><source>New session</source><target state="translated">新建会话</target></segment></unit>
+    <unit id="HostEmptyAction"><segment><source>Make a folder of this computer a project to start sessions in it.</source><target state="translated">把这台电脑上的一个文件夹设为项目，就能在里面开会话。</target></segment></unit>
+    <unit id="FolderTitle"><segment><source>Choose a folder</source><target state="translated">选择文件夹</target></segment></unit>
+    <unit id="FolderDrives"><segment><source>All drives</source><target state="translated">所有磁盘</target></segment></unit>
+    <unit id="FolderIsProject"><segment><source>Already a project</source><target state="translated">已是项目</target></segment></unit>
+    <unit id="FolderEmpty"><segment><source>No folders in here</source><target state="translated">这里没有子文件夹</target></segment></unit>
+    <unit id="FolderUseAsProject"><segment><source>Make “{0}” a project</source><target state="translated">把“{0}”设为项目</target></segment></unit>
+    <unit id="FolderNew"><segment><source>New folder</source><target state="translated">新建文件夹</target></segment></unit>
+    <unit id="FolderNewPlaceholder"><segment><source>Folder name</source><target state="translated">文件夹名称</target></segment></unit>
+    <unit id="FolderCreate"><segment><source>Create</source><target state="translated">创建</target></segment></unit>
+    <unit id="FolderUnsupportedHost"><segment><source>Update Octopus on the computer to browse its folders.</source><target state="translated">请更新电脑上的 Octopus，才能浏览它的文件夹。</target></segment></unit>
+    <unit id="FolderHome"><segment><source>Home</source><target state="translated">主目录</target></segment></unit>
+    <unit id="ConversationOpen"><segment><source>Open conversation</source><target state="translated">打开对话</target></segment></unit>
+    <unit id="ConversationConnecting"><segment><source>Connecting to the conversation…</source><target state="translated">正在连接对话…</target></segment></unit>
+    <unit id="ConversationWorking"><segment><source>Working</source><target state="translated">工作中</target></segment></unit>
+    <unit id="ConversationWaiting"><segment><source>Waiting for you</source><target state="translated">等你确认</target></segment></unit>
+    <unit id="ConversationFailed"><segment><source>Failed</source><target state="translated">出错了</target></segment></unit>
+    <unit id="ConversationEarlier"><segment><source>Earlier messages are on the computer.</source><target state="translated">更早的消息在电脑上。</target></segment></unit>
+    <unit id="ConversationEmpty"><segment><source>No messages yet. Send one to start.</source><target state="translated">还没有消息，发一条开始吧。</target></segment></unit>
+    <unit id="ConversationThought"><segment><source>Thought</source><target state="translated">思考过程</target></segment></unit>
+    <unit id="ConversationPlan"><segment><source>Plan {0}/{1}</source><target state="translated">计划 {0}/{1}</target></segment></unit>
+    <unit id="ConversationExitCode"><segment><source>exit {0}</source><target state="translated">退出码 {0}</target></segment></unit>
+    <unit id="ConversationResolved"><segment><source>Answered</source><target state="translated">已处理</target></segment></unit>
+    <unit id="ConversationPlaceholder"><segment><source>Message, or queue the next one…</source><target state="translated">补充说明，或排队下一条…</target></segment></unit>
+    <unit id="ConversationStop"><segment><source>Stop</source><target state="translated">停止</target></segment></unit>
+    <unit id="ConversationQueued"><segment><source>{0} queued</source><target state="translated">{0} 条排队中</target></segment></unit>
+    <unit id="ConversationModel"><segment><source>Model</source><target state="translated">模型</target></segment></unit>
+    <unit id="ConversationMode"><segment><source>Permissions</source><target state="translated">权限模式</target></segment></unit>
+    <unit id="ConversationEffort"><segment><source>Effort</source><target state="translated">思考强度</target></segment></unit>
+    <unit id="ConversationSubmit"><segment><source>Submit</source><target state="translated">提交</target></segment></unit>
+    <unit id="ConversationFreeText"><segment><source>Your answer</source><target state="translated">你的回答</target></segment></unit>
+    <unit id="ConversationUnsupportedHost"><segment><source>Update Octopus on the computer to open its GUI conversations on the phone.</source><target state="translated">请更新电脑上的 Octopus，才能在手机上打开 GUI 对话。</target></segment></unit>
+    <unit id="ConversationReconnect"><segment><source>Reload conversation</source><target state="translated">重新载入对话</target></segment></unit>
+    <unit id="FilesBrowse"><segment><source>Browse files</source><target state="translated">浏览文件</target></segment></unit>
+    <unit id="ChangesView"><segment><source>View changes</source><target state="translated">查看改动</target></segment></unit>
+    <unit id="FilesEmpty"><segment><source>This folder is empty</source><target state="translated">这个文件夹是空的</target></segment></unit>
+    <unit id="FilesUnsupportedHost"><segment><source>Update Octopus on the computer to look at its files.</source><target state="translated">请更新电脑上的 Octopus，才能查看它的文件。</target></segment></unit>
+    <unit id="FilesCapped"><segment><source>Only the first {0} entries are shown.</source><target state="translated">只列出前 {0} 项。</target></segment></unit>
+    <unit id="FileReadOnly"><segment><source>Read only</source><target state="translated">只读</target></segment></unit>
+    <unit id="FileLineCount"><segment><source>{0} lines</source><target state="translated">{0} 行</target></segment></unit>
+    <unit id="FileBinary"><segment><source>This file is not text and cannot be shown on the phone.</source><target state="translated">这不是文本文件，手机上无法显示。</target></segment></unit>
+    <unit id="FileTooLarge"><segment><source>This file is {0}; the phone shows files up to {1}.</source><target state="translated">这个文件有 {0}，手机上只显示 {1} 以内的文件。</target></segment></unit>
+    <unit id="LinesCapped"><segment><source>Only the first {0} of {1} lines are shown.</source><target state="translated">只显示前 {0} 行，共 {1} 行。</target></segment></unit>
+    <unit id="WrapLines"><segment><source>Wrap lines</source><target state="translated">自动换行</target></segment></unit>
+    <unit id="ChangesTitle"><segment><source>Changes</source><target state="translated">改动</target></segment></unit>
+    <unit id="ChangesCount"><segment><source>Uncommitted · {0} files</source><target state="translated">未提交 · {0} 个文件</target></segment></unit>
+    <unit id="ChangesEmpty"><segment><source>No uncommitted changes</source><target state="translated">没有未提交的改动</target></segment></unit>
+    <unit id="ChangesNotRepository"><segment><source>This folder is not in a git repository.</source><target state="translated">这个文件夹不在 git 仓库里。</target></segment></unit>
+    <unit id="ChangesUnsupportedHost"><segment><source>Update Octopus on the computer to review its changes.</source><target state="translated">请更新电脑上的 Octopus，才能查看它的改动。</target></segment></unit>
+    <unit id="ChangesFailed"><segment><source>git on the computer could not answer.</source><target state="translated">电脑上的 git 没能给出结果。</target></segment></unit>
+    <unit id="ChangesStaged"><segment><source>staged</source><target state="translated">已暂存</target></segment></unit>
+    <unit id="ChangesNewFolder"><segment><source>new folder</source><target state="translated">新文件夹</target></segment></unit>
+    <unit id="Refresh"><segment><source>Refresh</source><target state="translated">刷新</target></segment></unit>
+    <unit id="DiffBinary"><segment><source>A binary file: there are no lines to show.</source><target state="translated">二进制文件，没有可显示的行。</target></segment></unit>
+    <unit id="DiffTooLarge"><segment><source>This change is too large to show on the phone.</source><target state="translated">这处改动太大，手机上不显示。</target></segment></unit>
+    <unit id="DiffEmpty"><segment><source>There is no difference to show.</source><target state="translated">没有可显示的差异。</target></segment></unit>
+    <unit id="HostAccessByPassword"><segment><source>Get in with its access password</source><target state="translated">可用访问密码进入</target></segment></unit>
+    <unit id="AccessPasswordAction"><segment><source>Password</source><target state="translated">密码</target></segment></unit>
+    <unit id="LastSeenJustNow"><segment><source>Online just now</source><target state="translated">刚刚在线</target></segment></unit>
+    <unit id="LastSeenMinutes"><segment><source>Online {0} min ago</source><target state="translated">{0} 分钟前在线</target></segment></unit>
+    <unit id="LastSeenHours"><segment><source>Online {0} h ago</source><target state="translated">{0} 小时前在线</target></segment></unit>
+    <unit id="LastSeenDays"><segment><source>Online {0} days ago</source><target state="translated">{0} 天前在线</target></segment></unit>
+    <unit id="OtherDevicesTitle"><segment><source>Other devices ({0})</source><target state="translated">其他设备（{0}）</target></segment></unit>
+    <unit id="OtherDevicesHint"><segment><source>Phones of this account. They cannot be operated from here.</source><target state="translated">这个账号下的手机，不能在这里操作。</target></segment></unit>
+    <unit id="ThisPhone"><segment><source>This phone</source><target state="translated">本机</target></segment></unit>
+    <unit id="ThisPhoneSummary"><segment><source>The phone you are using</source><target state="translated">正在使用的这台手机</target></segment></unit>
+    <unit id="AccessPasswordLabel"><segment><source>Access password</source><target state="translated">访问密码</target></segment></unit>
+    <unit id="AccessPasswordIntro"><segment><source>Type this computer's access password once. After that this phone connects to it by itself, until it is removed on the computer.</source><target state="translated">输入一次这台电脑的访问密码，之后这台手机就能直接连上它，直到在电脑上把它移除。</target></segment></unit>
+    <unit id="AccessPasswordHint"><segment><source>The access password is shown on this computer in Octopus Settings → Account and devices.</source><target state="translated">在这台电脑的 Octopus 设置 → 账号与设备 里可以看到访问密码</target></segment></unit>
+    <unit id="AccessPasswordSubmit"><segment><source>Connect</source><target state="translated">连接</target></segment></unit>
+    <unit id="AccessPasswordVerifying"><segment><source>Verifying…</source><target state="translated">验证中…</target></segment></unit>
+    <unit id="AccessPasswordWrong"><segment><source>That is not this computer's access password. Check it on the computer and try again.</source><target state="translated">密码不对。请对照电脑上显示的访问密码再试一次。</target></segment></unit>
+    <unit id="AccessPasswordLocked"><segment><source>Too many wrong passwords. Try again later, in about 15 minutes.</source><target state="translated">错误次数太多，稍后再试，约 15 分钟。</target></segment></unit>
+    <unit id="AccessPasswordOff"><segment><source>This computer does not take its access password right now. Pair with it instead, or turn the access password on there in Octopus Settings → Account and devices.</source><target state="translated">这台电脑现在不接受访问密码。可以改用配对，或在这台电脑的 Octopus 设置 → 账号与设备 里打开访问密码。</target></segment></unit>
+    <unit id="AccessPasswordUsePairing"><segment><source>Pair instead</source><target state="translated">改用配对</target></segment></unit>
+    <unit id="AccessPasswordUnreachable"><segment><source>The computer could not be reached. It may be offline, or this phone is not signed in.</source><target state="translated">连不上这台电脑：它可能已经离线，或者这台手机没有登录。</target></segment></unit>
+    <unit id="AccessPasswordNotConfirmed"><segment><source>Could not confirm this is your computer: what answered could not prove it knows the password. Nothing was remembered.</source><target state="translated">无法确认这是你的电脑：应答的一方证明不了它知道这个密码，所以没有记住它。</target></segment></unit>
+    <unit id="AccessPasswordInvalid"><segment><source>An access password is 8 letters and digits.</source><target state="translated">访问密码是 8 位字母和数字。</target></segment></unit>
+    <unit id="SignInAccessKey"><segment><source>Access key (optional)</source><target state="translated">访问密钥（可选）</target></segment></unit>
+    <unit id="SignInAccessKeyPlaceholder"><segment><source>Access key (optional, or paste octopus://relay?…)</source><target state="translated">访问密钥（可选，或直接粘贴 octopus://relay?…）</target></segment></unit>
+    <unit id="SendImage"><segment><source>Send a picture</source><target state="translated">发送图片</target></segment></unit>
+    <unit id="UploadUnsupportedHost"><segment><source>Update Octopus on the computer to send it pictures.</source><target state="translated">请更新电脑上的 Octopus，才能发送图片。</target></segment></unit>
+    <unit id="UploadProgress"><segment><source>Uploading picture… {0}%</source><target state="translated">正在上传图片… {0}%</target></segment></unit>
+    <unit id="UploadDone"><segment><source>Picture uploaded: its path is in the input.</source><target state="translated">图片已上传，路径已填入输入。</target></segment></unit>
+    <unit id="UploadTooLarge"><segment><source>The picture is too large: at most {0} MB.</source><target state="translated">图片太大，最多 {0} MB。</target></segment></unit>
+    <unit id="UploadUnreadable"><segment><source>This picture cannot be read. Try a JPG or PNG.</source><target state="translated">无法读取这张图片，请换成 JPG 或 PNG。</target></segment></unit>
+    <unit id="UploadFailed"><segment><source>The picture was not sent: {0}</source><target state="translated">图片没有发送：{0}</target></segment></unit>
+    <unit id="HostSearchPlaceholder"><segment><source>Search projects, paths, or branches…</source><target state="translated">搜索项目、路径或分支…</target></segment></unit>
+    <unit id="HostFilterAll"><segment><source>All</source><target state="translated">全部</target></segment></unit>
+    <unit id="HostFilterAttention"><segment><source>Attention</source><target state="translated">需关注</target></segment></unit>
+    <unit id="HostFilterWorking"><segment><source>Working</source><target state="translated">工作中</target></segment></unit>
+    <unit id="HostFilterWithSessions"><segment><source>With sessions</source><target state="translated">有会话</target></segment></unit>
+    <unit id="HostExpandAll"><segment><source>Expand all</source><target state="translated">全部展开</target></segment></unit>
+    <unit id="HostCollapseAll"><segment><source>Collapse all</source><target state="translated">全部收起</target></segment></unit>
+    <unit id="HostFilterEmpty"><segment><source>No matching projects or sessions.</source><target state="translated">没有匹配的项目或会话。</target></segment></unit>
+    <unit id="HostClearFilters"><segment><source>Reset filters</source><target state="translated">清除筛选</target></segment></unit>
+    <unit id="ProjectSessionCount"><segment><source>{0} sessions</source><target state="translated">{0} 会话</target></segment></unit>
+    <unit id="ProjectIdleCount"><segment><source>{0} idle</source><target state="translated">{0} 空闲</target></segment></unit>
+    <unit id="ProjectWorkspaceCount"><segment><source>{0} workspaces</source><target state="translated">{0} 工作区</target></segment></unit>
+    <unit id="ProjectActionFiles"><segment><source>Files</source><target state="translated">文件</target></segment></unit>
+    <unit id="ProjectActionChanges"><segment><source>Changes</source><target state="translated">改动</target></segment></unit>
+    <unit id="ProjectActionSession"><segment><source>Session</source><target state="translated">会话</target></segment></unit>
+    <unit id="ProjectStartSession"><segment><source>Start a session</source><target state="translated">启动会话</target></segment></unit>
+    <unit id="WorkspaceAll"><segment><source>All</source><target state="translated">全部</target></segment></unit>
+    <unit id="ConversationWorkArea"><segment><source>Work</source><target state="translated">工作区</target></segment></unit>
+    <unit id="ConversationWorkPreparing"><segment><source>Preparing…</source><target state="translated">准备中…</target></segment></unit>
+    <unit id="ConversationWorkCompletedSteps"><segment><source>Completed {0} steps</source><target state="translated">已完成 {0} 步</target></segment></unit>
+    <unit id="ConversationWorkCompletedSingleStep"><segment><source>Completed 1 step</source><target state="translated">已完成 1 步</target></segment></unit>
+    <unit id="ConversationWorkFailedCount"><segment><source>{0} failed</source><target state="translated">{0} 项失败</target></segment></unit>
+    <unit id="ConversationWorkCountExec"><segment><source>ran {0}</source><target state="translated">执行了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkCountSearch"><segment><source>searched {0}</source><target state="translated">搜索了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkCountRead"><segment><source>read {0}</source><target state="translated">读取了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkCountEdit"><segment><source>edited {0}</source><target state="translated">编辑了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkCountFetch"><segment><source>fetched {0}</source><target state="translated">抓取了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkCountThink"><segment><source>thought {0}</source><target state="translated">思考了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkCountPlan"><segment><source>planned {0}</source><target state="translated">规划了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkCountOther"><segment><source>{0} ops</source><target state="translated">操作了 {0} 次</target></segment></unit>
+    <unit id="ConversationWorkShortExec"><segment><source>run {0}</source><target state="translated">执行 {0}</target></segment></unit>
+    <unit id="ConversationWorkShortSearch"><segment><source>search {0}</source><target state="translated">搜索 {0}</target></segment></unit>
+    <unit id="ConversationWorkShortRead"><segment><source>read {0}</source><target state="translated">读取 {0}</target></segment></unit>
+    <unit id="ConversationWorkShortEdit"><segment><source>edit {0}</source><target state="translated">编辑 {0}</target></segment></unit>
+    <unit id="ConversationWorkShortFetch"><segment><source>fetch {0}</source><target state="translated">抓取 {0}</target></segment></unit>
+    <unit id="ConversationWorkShortThink"><segment><source>think {0}</source><target state="translated">思考 {0}</target></segment></unit>
+    <unit id="ConversationWorkShortPlan"><segment><source>plan {0}</source><target state="translated">计划 {0}</target></segment></unit>
+    <unit id="ConversationWorkShortOther"><segment><source>other {0}</source><target state="translated">操作 {0}</target></segment></unit>
+    <unit id="ConversationStepVerbThink"><segment><source>Think</source><target state="translated">思考</target></segment></unit>
+    <unit id="ConversationStepVerbThinkActive"><segment><source>Thinking</source><target state="translated">正在思考</target></segment></unit>
+    <unit id="ConversationStepVerbThinkDone"><segment><source>Thought</source><target state="translated">已思考</target></segment></unit>
+    <unit id="ConversationStepVerbRead"><segment><source>Read</source><target state="translated">读取</target></segment></unit>
+    <unit id="ConversationStepVerbReadActive"><segment><source>Reading</source><target state="translated">正在读取</target></segment></unit>
+    <unit id="ConversationStepVerbReadDone"><segment><source>Read</source><target state="translated">已读取</target></segment></unit>
+    <unit id="ConversationStepVerbSearch"><segment><source>Search</source><target state="translated">搜索</target></segment></unit>
+    <unit id="ConversationStepVerbSearchActive"><segment><source>Searching</source><target state="translated">正在搜索</target></segment></unit>
+    <unit id="ConversationStepVerbSearchDone"><segment><source>Searched</source><target state="translated">已搜索</target></segment></unit>
+    <unit id="ConversationStepVerbEdit"><segment><source>Edit</source><target state="translated">编辑</target></segment></unit>
+    <unit id="ConversationStepVerbEditActive"><segment><source>Editing</source><target state="translated">正在编辑</target></segment></unit>
+    <unit id="ConversationStepVerbEditDone"><segment><source>Edited</source><target state="translated">已编辑</target></segment></unit>
+    <unit id="ConversationStepVerbDelete"><segment><source>Delete</source><target state="translated">删除</target></segment></unit>
+    <unit id="ConversationStepVerbDeleteActive"><segment><source>Deleting</source><target state="translated">正在删除</target></segment></unit>
+    <unit id="ConversationStepVerbDeleteDone"><segment><source>Deleted</source><target state="translated">已删除</target></segment></unit>
+    <unit id="ConversationStepVerbMove"><segment><source>Move</source><target state="translated">移动</target></segment></unit>
+    <unit id="ConversationStepVerbMoveActive"><segment><source>Moving</source><target state="translated">正在移动</target></segment></unit>
+    <unit id="ConversationStepVerbMoveDone"><segment><source>Moved</source><target state="translated">已移动</target></segment></unit>
+    <unit id="ConversationStepVerbExec"><segment><source>Run</source><target state="translated">执行</target></segment></unit>
+    <unit id="ConversationStepVerbExecActive"><segment><source>Running</source><target state="translated">正在执行</target></segment></unit>
+    <unit id="ConversationStepVerbExecDone"><segment><source>Ran</source><target state="translated">已执行</target></segment></unit>
+    <unit id="ConversationStepVerbFetch"><segment><source>Fetch</source><target state="translated">抓取</target></segment></unit>
+    <unit id="ConversationStepVerbFetchActive"><segment><source>Fetching</source><target state="translated">正在抓取</target></segment></unit>
+    <unit id="ConversationStepVerbFetchDone"><segment><source>Fetched</source><target state="translated">已抓取</target></segment></unit>
+    <unit id="ConversationStepVerbPlan"><segment><source>Plan</source><target state="translated">计划</target></segment></unit>
+    <unit id="ConversationStepVerbPlanActive"><segment><source>Planning</source><target state="translated">正在规划</target></segment></unit>
+    <unit id="ConversationStepVerbPlanDone"><segment><source>Planned</source><target state="translated">已规划</target></segment></unit>
+    <unit id="ConversationStepVerbOther"><segment><source>Tool</source><target state="translated">调用</target></segment></unit>
+    <unit id="ConversationStepVerbOtherActive"><segment><source>Running</source><target state="translated">正在调用</target></segment></unit>
+    <unit id="ConversationStepVerbOtherDone"><segment><source>Done</source><target state="translated">已调用</target></segment></unit>
+    <unit id="ConversationStepRunning"><segment><source>Running</source><target state="translated">进行中</target></segment></unit>
+    <unit id="NewSessionLaunchGui"><segment><source>Launch as GUI</source><target state="translated">以 GUI 启动</target></segment></unit>
+    <unit id="NewSessionLaunchGuiHint"><segment><source>Structured ACP conversation with tool steps and approvals</source><target state="translated">使用 ACP 结构化对话、工具步骤与可视化审批</target></segment></unit>
+    <unit id="NewSessionLaunchGuiUnsupported"><segment><source>This agent or host only supports terminal mode</source><target state="translated">该智能体或主机仅支持终端模式</target></segment></unit>
+    <unit id="NewSessionStartGui"><segment><source>Start as GUI</source><target state="translated">以 GUI 启动</target></segment></unit>
+    <unit id="SessionMenuWorkspaceSection"><segment><source>Workspace</source><target state="translated">工作区</target></segment></unit>
+    <unit id="SessionMenuCurrentSection"><segment><source>Current session</source><target state="translated">当前会话</target></segment></unit>
+    <unit id="SessionMenuFiles"><segment><source>Project files</source><target state="translated">项目文件管理</target></segment></unit>
+    <unit id="SessionMenuChanges"><segment><source>Git changes</source><target state="translated">查看改动</target></segment></unit>
+    <unit id="SessionMenuBranches"><segment><source>Branches</source><target state="translated">分支查看</target></segment></unit>
+    <unit id="SessionMenuSessions"><segment><source>Sessions</source><target state="translated">Session 查看</target></segment></unit>
+    <unit id="SessionMenuFontSize"><segment><source>Text size</source><target state="translated">终端字号</target></segment></unit>
+    <unit id="SessionBranchesTitle"><segment><source>Branches &amp; workspaces</source><target state="translated">分支与工作区</target></segment></unit>
+    <unit id="SessionBranchesCount"><segment><source>{0} branches</source><target state="translated">{0} 分支</target></segment></unit>
+    <unit id="SessionBranchesWorkspacesHeader"><segment><source>Workspaces</source><target state="translated">项目工作区</target></segment></unit>
+    <unit id="SessionBranchesGitHeader"><segment><source>Repository branches</source><target state="translated">仓库分支</target></segment></unit>
+    <unit id="SessionBranchesCurrent"><segment><source>Current</source><target state="translated">当前</target></segment></unit>
+    <unit id="SessionBranchesLocal"><segment><source>Local</source><target state="translated">本地</target></segment></unit>
+    <unit id="SessionBranchesRemote"><segment><source>Remote</source><target state="translated">远程</target></segment></unit>
+    <unit id="SessionBranchesLoading"><segment><source>Loading branches…</source><target state="translated">正在读取分支…</target></segment></unit>
+    <unit id="SessionBranchesNotRepo"><segment><source>This project is not a git repository.</source><target state="translated">当前项目不是 Git 仓库。</target></segment></unit>
+    <unit id="SessionSessionsTitle"><segment><source>Project sessions</source><target state="translated">项目 Sessions</target></segment></unit>
+    <unit id="SessionSessionsCount"><segment><source>{0} sessions</source><target state="translated">{0} 个</target></segment></unit>
+    <unit id="SessionSessionsActive"><segment><source>Active</source><target state="translated">当前</target></segment></unit>
+    <unit id="SessionSessionsNew"><segment><source>New session</source><target state="translated">新建会话</target></segment></unit>
+  </file>
+</xliff>

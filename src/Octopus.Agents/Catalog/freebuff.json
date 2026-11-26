@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "freebuff",
+  "name": "Freebuff",
+  "icon": "freebuff",
+  "homepage": "https://freebuff.com",
+  "verified": true,
+  "detect": {
+    "executables": ["freebuff"],
+    "extraDirs": ["~/.config/manicode"],
+    "versionArgs": ["--version"],
+    "versionRegex": "(\\d+\\.\\d+\\.\\d+)",
+    "installHints": [{ "kind": "npm", "command": "npm i -g freebuff" }]
+  },
+  "capabilities": {
+    "permission": {
+      "default": "default",
+      "modes": {
+        "default": { "args": [] },
+        "plan": { "args": ["--plan"] },
+        "dontAsk": { "args": ["--trust-agents"] }
+      }
+    },
+    "resume": {
+      "continueLatest": ["--continue"],
+      "byId": ["--continue", "{id}"]
+    },
+    "extraArgs": true,
+    "env": {
+      "allowCustom": true
+    },
+    "features": [
+      {
+        "id": "trustAgents",
+        "type": "bool",
+        "label": "Trust repository agents and MCP without asking",
+        "args": ["--trust-agents"],
+        "localized": { "zh-CN": { "label": "自动信任仓库 .agents 与 mcp.json" } }
+      },
+      {
+        "id": "lite",
+        "type": "bool",
+        "label": "Start in LITE mode",
+        "args": ["--lite"],
+        "localized": { "zh-CN": { "label": "使用 LITE 模式启动" } }
+      },
+      {
+        "id": "max",
+        "type": "bool",
+        "label": "Start in MAX mode",
+        "args": ["--max"],
+        "localized": { "zh-CN": { "label": "使用 MAX 模式启动" } }
+      },
+      {
+        "id": "agent",
+        "type": "string",
+        "label": "Agent ID",
+        "args": ["--agent", "{value}"],
+        "localized": { "zh-CN": { "label": "指定 Agent ID" } }
+      }
+    ]
+  }
+}

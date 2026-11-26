@@ -1,0 +1,162 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:agui="using:Octopus.App.Settings.AgentGui"
+             x:Class="Octopus.App.Settings.AgentGui.AgentGuiPageView"
+             x:DataType="agui:AgentGuiSettingsViewModel">
+    <StackPanel Spacing="{DynamicResource OctopusSettingsPageSpacing}">
+        <StackPanel Spacing="4">
+            <TextBlock Classes="title" Text="{l:AppLangResource SettingsNavAgentGui}" />
+            <TextBlock Classes="subtitle" Text="{l:AppLangResource AgentGuiSettingsDescription}" />
+        </StackPanel>
+
+        <arc:SettingsGroup Appearance="Plain">
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiSendKey}"
+                             Description="{l:AppLangResource AgentGuiSendKeyHint}">
+                <arc:SegmentedControl AutoScrollToSelectedItem="False" SelectedValue="{Binding SendKey, Mode=TwoWay}">
+                    <arc:SegmentedOption Value="enter" Label="{l:AppLangResource AgentGuiSendKeyEnter}" />
+                    <arc:SegmentedOption Value="cmdEnter" Label="{l:AppLangResource AgentGuiSendKeyCmdEnter}" />
+                </arc:SegmentedControl>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiSendWhileRunning}"
+                             Description="{l:AppLangResource AgentGuiSendWhileRunningHint}">
+                <arc:SegmentedControl AutoScrollToSelectedItem="False" SelectedValue="{Binding SendWhileRunning, Mode=TwoWay}">
+                    <arc:SegmentedOption Value="queue" Label="{l:AppLangResource AgentGuiSendWhileRunningQueue}" />
+                    <arc:SegmentedOption Value="interrupt" Label="{l:AppLangResource AgentGuiSendWhileRunningInterrupt}" />
+                    <arc:SegmentedOption Value="append" Label="{l:AppLangResource AgentGuiSendWhileRunningAppend}" />
+                </arc:SegmentedControl>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiCancelGrace}"
+                             Description="{l:AppLangResource AgentGuiCancelGraceHint}">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <arc:NumberField Value="{Binding CancelGraceSeconds, Mode=TwoWay}"
+                                     Minimum="1" Maximum="10" Step="1" Size="Small" Width="110"
+                                     Label="{l:AppLangResource AgentGuiCancelGrace}" IsLabelVisible="False" />
+                    <TextBlock Classes="hint" Text="s" VerticalAlignment="Center" />
+                </StackPanel>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiFollowStream}"
+                             Description="{l:AppLangResource AgentGuiFollowStreamHint}">
+                <arc:Switch IsChecked="{Binding FollowStream, Mode=TwoWay}" />
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiShowSendButton}"
+                             Description="{l:AppLangResource AgentGuiShowSendButtonHint}">
+                <arc:Switch IsChecked="{Binding ShowSendButton, Mode=TwoWay}" />
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiShowContinueInTerminal}"
+                             Description="{l:AppLangResource AgentGuiShowContinueInTerminalHint}">
+                <arc:Switch IsChecked="{Binding ShowContinueInTerminal, Mode=TwoWay}" />
+            </arc:SettingsRow>
+        </arc:SettingsGroup>
+
+        <TextBlock Classes="group" Text="{l:AppLangResource AgentGuiLooksGroup}" Margin="0,8,0,0" />
+        <arc:SettingsGroup Appearance="Plain">
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiTimestamps}"
+                             Description="{l:AppLangResource AgentGuiTimestampsHint}">
+                <arc:SegmentedControl AutoScrollToSelectedItem="False" SelectedValue="{Binding Timestamps, Mode=TwoWay}">
+                    <arc:SegmentedOption Value="off" Label="{l:AppLangResource AgentGuiTimestampsOff}" />
+                    <arc:SegmentedOption Value="relative" Label="{l:AppLangResource AgentGuiTimestampsRelative}" />
+                    <arc:SegmentedOption Value="absolute" Label="{l:AppLangResource AgentGuiTimestampsAbsolute}" />
+                </arc:SegmentedControl>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiToolCollapse}"
+                             Description="{l:AppLangResource AgentGuiToolCollapseHint}">
+                <arc:SegmentedControl AutoScrollToSelectedItem="False" SelectedValue="{Binding ToolCollapse, Mode=TwoWay}">
+                    <arc:SegmentedOption Value="completed" Label="{l:AppLangResource AgentGuiToolCollapseCompleted}" />
+                    <arc:SegmentedOption Value="expanded" Label="{l:AppLangResource AgentGuiToolCollapseExpanded}" />
+                    <arc:SegmentedOption Value="collapsed" Label="{l:AppLangResource AgentGuiToolCollapseCollapsed}" />
+                </arc:SegmentedControl>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiInlineDiff}"
+                             Description="{l:AppLangResource AgentGuiInlineDiffHint}">
+                <arc:SegmentedControl AutoScrollToSelectedItem="False" SelectedValue="{Binding InlineDiff, Mode=TwoWay}">
+                    <arc:SegmentedOption Value="off" Label="{l:AppLangResource AgentGuiInlineDiffOff}" />
+                    <arc:SegmentedOption Value="single" Label="{l:AppLangResource AgentGuiInlineDiffSingle}" />
+                    <arc:SegmentedOption Value="split" Label="{l:AppLangResource AgentGuiInlineDiffSplit}" />
+                </arc:SegmentedControl>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiChatFontSize}"
+                             Description="{l:AppLangResource AgentGuiChatFontSizeHint}">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <arc:NumberField Value="{Binding ChatFontSize, Mode=TwoWay}"
+                                     Minimum="11" Maximum="18" Step="1" Size="Small" Width="110"
+                                     Label="{l:AppLangResource AgentGuiChatFontSize}" IsLabelVisible="False" />
+                    <TextBlock Classes="hint" Text="px" VerticalAlignment="Center" />
+                </StackPanel>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiChatLineHeight}"
+                             Description="{l:AppLangResource AgentGuiChatLineHeightHint}">
+                <arc:NumberField Value="{Binding ChatLineHeight, Mode=TwoWay}"
+                                 Minimum="1.2" Maximum="2" Step="0.05" Size="Small" Width="110"
+                                 Label="{l:AppLangResource AgentGuiChatLineHeight}" IsLabelVisible="False" />
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiChatDensity}"
+                             Description="{l:AppLangResource AgentGuiChatDensityHint}">
+                <arc:SegmentedControl AutoScrollToSelectedItem="False" SelectedValue="{Binding ChatDensity, Mode=TwoWay}">
+                    <arc:SegmentedOption Value="compact" Label="{l:AppLangResource DensityCompact}" />
+                    <arc:SegmentedOption Value="comfortable" Label="{l:AppLangResource DensityComfortable}" />
+                </arc:SegmentedControl>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiEmptyStateShortcuts}"
+                             Description="{l:AppLangResource AgentGuiEmptyStateShortcutsHint}">
+                <arc:Switch IsChecked="{Binding EmptyStateShortcuts, Mode=TwoWay}" />
+            </arc:SettingsRow>
+        </arc:SettingsGroup>
+
+        <TextBlock Classes="group" Text="{l:AppLangResource AgentGuiApprovalGroup}" Margin="0,8,0,0" />
+        <arc:SettingsGroup Appearance="Plain">
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiApprovalAutoFocus}"
+                             Description="{l:AppLangResource AgentGuiApprovalAutoFocusHint}">
+                <arc:Switch IsChecked="{Binding ApprovalAutoFocus, Mode=TwoWay}" />
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiApprovalRemember}"
+                             Description="{l:AppLangResource AgentGuiApprovalRememberHint}">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <arc:NumberField Value="{Binding ApprovalRememberMinutes, Mode=TwoWay}"
+                                     Minimum="0" Maximum="120" Step="5" Size="Small" Width="110"
+                                     Label="{l:AppLangResource AgentGuiApprovalRemember}" IsLabelVisible="False" />
+                    <TextBlock Classes="hint" Text="min" VerticalAlignment="Center" />
+                </StackPanel>
+            </arc:SettingsRow>
+        </arc:SettingsGroup>
+
+        <TextBlock Classes="group" Text="{l:AppLangResource AgentGuiHistoryGroup}" Margin="0,8,0,0" />
+        <arc:SettingsGroup Appearance="Plain">
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiHistorySortBy}"
+                             Description="{l:AppLangResource AgentGuiHistorySortByHint}">
+                <arc:SegmentedControl AutoScrollToSelectedItem="False" SelectedValue="{Binding HistorySortBy, Mode=TwoWay}">
+                    <arc:SegmentedOption Value="updated" Label="{l:AppLangResource AgentGuiHistorySortUpdated}" />
+                    <arc:SegmentedOption Value="created" Label="{l:AppLangResource AgentGuiHistorySortCreated}" />
+                </arc:SegmentedControl>
+            </arc:SettingsRow>
+            <arc:SettingsRow Header="{l:AppLangResource AgentGuiHistoryRetention}"
+                             Description="{l:AppLangResource AgentGuiHistoryRetentionHint}">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <arc:NumberField Value="{Binding HistoryRetentionDays, Mode=TwoWay}"
+                                     Minimum="0" Maximum="3650" Step="10" Size="Small" Width="110"
+                                     Label="{l:AppLangResource AgentGuiHistoryRetention}" IsLabelVisible="False" />
+                    <TextBlock Classes="hint" Text="d" VerticalAlignment="Center" />
+                </StackPanel>
+            </arc:SettingsRow>
+        </arc:SettingsGroup>
+
+        <TextBlock Classes="group" Text="{l:AppLangResource AgentGuiExcludeGroup}" Margin="0,8,0,0" />
+        <arc:SettingsGroup Appearance="Plain">
+            <StackPanel Spacing="6" Margin="0,8,0,12">
+                <TextBlock Classes="label" Text="{l:AppLangResource AgentGuiExcludeDirectories}" />
+                <TextBox Text="{Binding ExcludeDirectories, Mode=TwoWay}" Watermark="bin, obj, dist, build…" />
+                <TextBlock Classes="label" Text="{l:AppLangResource AgentGuiExcludeExtensions}" />
+                <TextBox Text="{Binding ExcludeExtensions, Mode=TwoWay}" Watermark=".dll, .pdb, .class…" />
+                <TextBlock Classes="label" Text="{l:AppLangResource AgentGuiExcludeCustom}" />
+                <TextBox Text="{Binding ExcludeCustom, Mode=TwoWay}" MinHeight="56" TextWrapping="Wrap"
+                         AcceptsReturn="True" Watermark="generated/&#10;*.min.js" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <arc:Button Size="Small" Variant="Ghost" Command="{Binding ResetExclusionsCommand}"
+                                Content="{l:AppLangResource AgentGuiExcludeReset}" />
+                    <TextBlock Classes="hint" Text="{l:AppLangResource AgentGuiExcludeHint}" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </arc:SettingsGroup>
+    </StackPanel>
+</UserControl>

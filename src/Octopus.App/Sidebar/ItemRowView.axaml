@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:lucide="https://github.com/AIDotNet/TKCode.Arc/lucide"
+             xmlns:common="using:Octopus.App.Common"
+             xmlns:vm="using:Octopus.App.Sidebar"
+             x:Class="Octopus.App.Sidebar.ItemRowView"
+             x:DataType="vm:ItemRowViewModel">
+    <StackPanel>
+    <Grid>
+        <Button x:Name="RowButton" Classes="row" Classes.selected="{Binding IsActive}" Height="{DynamicResource OctopusItemRowHeight}"
+                Command="{Binding ActivateCommand}" DoubleTapped="OnDoubleTapped"
+                AutomationProperties.Name="{Binding Title}"
+                IsVisible="{Binding !IsRenaming}">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="{DynamicResource OctopusItemRowMargin}">
+                <common:AgentIcon IsVisible="{Binding IsAgent}" AgentId="{Binding AgentId}" AgentName="{Binding Title}"
+                                  Size="{DynamicResource OctopusItemAgentIconSize}" Margin="{DynamicResource OctopusItemAgentIconMargin}" />
+                <lucide:LucideIcon IsVisible="{Binding IsTerminal}" Kind="SquareTerminal" Size="{DynamicResource OctopusItemIconSize}" Margin="{DynamicResource OctopusItemIconMargin}" />
+                <lucide:LucideIcon IsVisible="{Binding IsFile}" Kind="FileText" Size="{DynamicResource OctopusItemIconSize}" Margin="{DynamicResource OctopusItemIconMargin}" />
+                <lucide:LucideIcon IsVisible="{Binding IsPlugin}" Kind="LayoutGrid" Size="{DynamicResource OctopusItemIconSize}" Margin="{DynamicResource OctopusItemIconMargin}" />
+                <TextBlock Grid.Column="1" Classes="body" VerticalAlignment="Center" Text="{Binding Title}"
+                           TextTrimming="CharacterEllipsis" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" Margin="4,0,0,0" VerticalAlignment="Center">
+                    <!-- Subagents: collapsed by default as one bot icon per subagent (up to 4, then ...); click to expand/collapse cards below. -->
+                    <Button Classes="row" Height="18" VerticalAlignment="Center"
+                            IsVisible="{Binding Subagents.HasAny, FallbackValue=False}"
+                            Command="{Binding Subagents.ToggleExpandedCommand, FallbackValue={x:Null}}"
+                            AutomationProperties.Name="{l:AppLangResource SubagentsToggle}"
+                            arc:Tooltip.Tip="{Binding Subagents.ToggleTip, FallbackValue={x:Null}}">
+                        <Border Background="{arc:ArcDesignTokenResource Surface}"
+                                BorderBrush="{arc:ArcDesignTokenResource Border}"
+                                BorderThickness="1"
+                                CornerRadius="{arc:ArcDesignTokenResource RadiusPill}"
+                                Padding="5,0">
+                            <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                                <ItemsControl ItemsSource="{Binding Subagents.PillIcons, FallbackValue={x:Null}}"
+                                              VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:SubagentCardViewModel">
+                                            <Panel VerticalAlignment="Center">
+                                                <lucide:LucideIcon Kind="Bot" Size="11"
+                                                                   IsVisible="{Binding IsRunning}"
+                                                                   Foreground="{arc:ArcDesignTokenResource AccentStrong}" />
+                                                <lucide:LucideIcon Kind="Bot" Size="11"
+                                                                   IsVisible="{Binding IsDone}"
+                                                                   Foreground="{arc:ArcDesignTokenResource Success}" />
+                                                <lucide:LucideIcon Kind="Bot" Size="11"
+                                                                   IsVisible="{Binding IsFailed}"
+                                                                   Foreground="{arc:ArcDesignTokenResource Danger}" />
+                                                <lucide:LucideIcon Kind="Bot" Size="11"
+                                                                   IsVisible="{Binding IsInterrupted}"
+                                                                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                                            </Panel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <lucide:LucideIcon Kind="Ellipsis" Size="11" VerticalAlignment="Center"
+                                                   IsVisible="{Binding Subagents.HasPillOverflow, FallbackValue=False}"
+                                                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                                <lucide:LucideIcon Kind="ChevronDown" Size="10" VerticalAlignment="Center" Margin="1,0,0,0"
+                                                   IsVisible="{Binding Subagents.IsExpanded, FallbackValue=False}"
+                                                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                            </StackPanel>
+                        </Border>
+                    </Button>
+                    <TextBlock Classes="hint" VerticalAlignment="Center"
+                               IsVisible="{Binding HasModel}" Text="{Binding ModelName}" MaxWidth="80"
+                               TextTrimming="CharacterEllipsis" />
+                    <!-- Working: Arc's loading ring. Waiting for the user: a yellow dot. The turn failed: a red dot. -->
+                    <arc:ArcSpinner Width="12" Height="12" VerticalAlignment="Center" IsVisible="{Binding IsWorking}"
+                                    Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                    <Ellipse Width="8" Height="8" VerticalAlignment="Center" IsVisible="{Binding IsWaiting}"
+                             Fill="{arc:ArcDesignTokenResource Warning}"
+                             arc:Tooltip.Tip="{l:AppLangResource ItemWaitingTip}" />
+                    <Ellipse Width="8" Height="8" VerticalAlignment="Center" IsVisible="{Binding HasError}"
+                             Fill="{arc:ArcDesignTokenResource Danger}" />
+                    <Ellipse Width="8" Height="8" VerticalAlignment="Center" IsVisible="{Binding IsDone}"
+                             Fill="{arc:ArcDesignTokenResource Success}"
+                             arc:Tooltip.Tip="{l:AppLangResource ItemDoneTip}" />
+                </StackPanel>
+            </Grid>
+        </Button>
+        <arc:InlineEdit x:Name="Editor" Variant="Body" Margin="26,0,0,0" VerticalAlignment="Center"
+                        IsVisible="{Binding IsRenaming}" Value="{Binding Title, Mode=OneWay}"
+                        Label="{Binding Title}" TextCommitted="OnTextCommitted" EditCanceled="OnEditCanceled" />
+    </Grid>
+    <!-- Null for an item that never started a subagent: then nothing is built here. -->
+    <ContentControl Content="{Binding Subagents}">
+        <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:SubagentListViewModel"><vm:SubagentListView /></DataTemplate>
+        </ContentControl.ContentTemplate>
+    </ContentControl>
+    </StackPanel>
+</UserControl>

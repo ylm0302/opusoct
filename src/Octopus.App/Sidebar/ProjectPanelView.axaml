@@ -1,0 +1,189 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:lucide="https://github.com/AIDotNet/TKCode.Arc/lucide"
+             xmlns:common="using:Octopus.App.Common"
+             xmlns:vm="using:Octopus.App.Sidebar"
+             x:Class="Octopus.App.Sidebar.ProjectPanelView"
+             x:DataType="vm:ProjectPanelViewModel">
+    <UserControl.Styles>
+        <!-- The status pills: a rounded segmented control above the tree (all / running / waiting). -->
+        <Style Selector="Border.filterPills">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource SurfaceMuted}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource BorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+        <Style Selector="Button.fpill">
+            <Setter Property="Height" Value="22" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeXS}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="PART_Pill"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="7"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_Pill">
+                <Setter Property="Background" Value="{arc:ArcDesignTokenResource BorderSubtle}" />
+            </Style>
+            <Style Selector="^.on /template/ Border#PART_Pill">
+                <Setter Property="Background" Value="{arc:ArcDesignTokenResource Surface}" />
+                <Setter Property="BoxShadow" Value="0 1 3 0 #1A000000" />
+            </Style>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="PanelRoot" RowDefinitions="Auto,Auto,*,Auto" Background="Transparent">
+        <!-- Offline remote host banner with quick reconnect -->
+        <Border Grid.Row="0" IsVisible="{Binding ShowOfflineBanner}" Margin="8,8,8,0" Padding="8,7"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusControl}"
+                Background="{arc:ArcDesignTokenResource Surface}"
+                BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}" BorderThickness="1">
+            <StackPanel Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <arc:ArcSpinner IsVisible="{Binding Devices.CurrentDevice.IsConnecting}" Width="12" Height="12"
+                                    Foreground="{arc:ArcDesignTokenResource Accent}" VerticalAlignment="Center" />
+                    <lucide:LucideIcon IsVisible="{Binding Devices.CurrentDevice.IsOffline}" Kind="WifiOff" Size="13"
+                                       Foreground="{arc:ArcDesignTokenResource Danger}" VerticalAlignment="Center" />
+                    <TextBlock Classes="caption" FontWeight="SemiBold" Foreground="{arc:ArcDesignTokenResource Foreground}"
+                               Text="{Binding Devices.OfflineBannerTitle}" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Classes="hint" TextWrapping="Wrap" Text="{l:AppLangResource DeviceOfflineHint}" />
+                <arc:Button Size="Small" Variant="Secondary" HorizontalAlignment="Left"
+                            IsVisible="{Binding Devices.CurrentDevice.CanReconnect}"
+                            Command="{Binding Devices.ReconnectCurrentCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <lucide:LucideIcon Kind="RefreshCw" Size="12" />
+                        <TextBlock Text="{l:AppLangResource DeviceReconnect}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </arc:Button>
+            </StackPanel>
+        </Border>
+
+        <!-- No project yet (on this device) -->
+        <StackPanel Grid.Row="1" IsVisible="{Binding HasNoProject}" Margin="16,24" Spacing="10" VerticalAlignment="Top">
+            <TextBlock Classes="body" FontWeight="Medium" Text="{Binding EmptyTitle}" TextWrapping="Wrap" />
+            <TextBlock Classes="hint" Text="{Binding EmptyHint}" TextWrapping="Wrap" />
+            <arc:Button Size="Small" HorizontalAlignment="Left" Content="{l:AppLangResource NewProject}"
+                        Command="{Binding NewProjectCommand}" />
+        </StackPanel>
+
+        <!-- Search and the status pills, then the project tree: every project folds out over its sessions. The
+             current project's node keeps the full details (name editor, workspace section, reorderable items) moved
+             from this panel into the node. -->
+        <Grid Grid.Row="2" IsVisible="{Binding HasProject}" RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0" Margin="10,8,10,6" Spacing="6">
+                <arc:SearchField Size="Small" IsLabelVisible="False"
+                                 Label="{l:AppLangResource SearchInProject}"
+                                 Placeholder="{l:AppLangResource SearchInProject}"
+                                 Text="{Binding Filter, Mode=TwoWay}" />
+                <Border Classes="filterPills">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="2">
+                        <Button Classes="fpill" Classes.on="{Binding IsStatusAll}"
+                                Command="{Binding SetStatusFilterCommand}" CommandParameter="all"
+                                AutomationProperties.Name="{l:AppLangResource PanelFilterAll}">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{l:AppLangResource PanelFilterAll}" />
+                                <TextBlock Text="{Binding CountAll}" Opacity="0.6"
+                                           FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="1" Classes="fpill" Classes.on="{Binding IsStatusRunning}"
+                                Command="{Binding SetStatusFilterCommand}" CommandParameter="running"
+                                AutomationProperties.Name="{l:AppLangResource PanelFilterRunning}">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{l:AppLangResource PanelFilterRunning}" />
+                                <TextBlock Text="{Binding CountRunning}" Opacity="0.6"
+                                           FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="2" Classes="fpill" Classes.on="{Binding IsStatusWaiting}"
+                                Command="{Binding SetStatusFilterCommand}" CommandParameter="waiting"
+                                AutomationProperties.Name="{l:AppLangResource PanelFilterWaiting}">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{l:AppLangResource PanelFilterWaiting}" />
+                                <TextBlock Text="{Binding CountWaiting}" Opacity="0.6"
+                                           FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <arc:ScrollArea Grid.Row="1">
+                <StackPanel Margin="{DynamicResource OctopusPanelListMargin}" Spacing="1">
+                    <ItemsControl ItemsSource="{Binding ProjectNodes}"
+                                  AutomationProperties.Name="{l:AppLangResource Projects}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="2" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ProjectNodeViewModel"><vm:ProjectNodeView /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </arc:ScrollArea>
+        </Grid>
+
+        <!-- The bottom row: a new project, and the settings gear. Flat like the rest of the panel, split by a hairline. -->
+        <Border Grid.Row="3" BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}" BorderThickness="0,1,0,0"
+                Padding="10,7" Background="Transparent">
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Classes="row" HorizontalAlignment="Left" Height="28" MinHeight="0" Padding="7,0"
+                        Command="{Binding NewProjectCommand}"
+                        AutomationProperties.Name="{l:AppLangResource NewProject}"
+                        arc:Tooltip.Tip="{l:AppLangResource NewProject}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <lucide:LucideIcon Kind="Plus" Size="14" Foreground="{arc:ArcDesignTokenResource AccentStrong}" />
+                        <TextBlock FontSize="{arc:ArcDesignTokenResource TypeSM}" FontWeight="SemiBold"
+                                   Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                                   Text="{l:AppLangResource NewProject}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <arc:Button Grid.Column="1" Classes="icon" Variant="Ghost"
+                            Command="{Binding OpenSettingsCommand}"
+                            AutomationProperties.Name="{l:AppLangResource Settings}"
+                            arc:Tooltip.Tip="{l:AppLangResource Settings}" arc:Tooltip.Side="Top">
+                    <lucide:LucideIcon Kind="Settings" Size="{DynamicResource OctopusTopIconSize}" />
+                </arc:Button>
+            </Grid>
+        </Border>
+
+        <!-- The drop target overlay: shown while a folder is dragged over the panel. -->
+        <Border x:Name="DropOverlay" Grid.RowSpan="4" IsVisible="False" IsHitTestVisible="False"
+                Margin="8" CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                Background="{arc:ArcDesignTokenResource Surface}" Opacity="0.96"
+                BorderBrush="{arc:ArcDesignTokenResource Accent}" BorderThickness="2">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="7">
+                <lucide:LucideIcon Kind="FolderPlus" Size="22" HorizontalAlignment="Center"
+                                   Foreground="{arc:ArcDesignTokenResource AccentStrong}" />
+                <TextBlock Classes="body" FontWeight="SemiBold" HorizontalAlignment="Center"
+                           Foreground="{arc:ArcDesignTokenResource Foreground}"
+                           Text="{l:AppLangResource DropAddProjectTitle}" />
+                <TextBlock Classes="hint" HorizontalAlignment="Center" TextWrapping="Wrap" MaxWidth="170"
+                           Text="{l:AppLangResource DropAddProjectHint}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

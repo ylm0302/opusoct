@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:l="using:Octopus.App.Localization"
+             xmlns:lucide="https://github.com/AIDotNet/TKCode.Arc/lucide"
+             xmlns:vm="using:Octopus.App.Sidebar"
+             x:Class="Octopus.App.Sidebar.ProjectDetailsView"
+             x:DataType="vm:ProjectPanelViewModel">
+    <StackPanel x:Name="DetailsRoot" Spacing="1">
+        <!-- The group the project is in: the rail shows a group's name only in its tooltip. -->
+        <StackPanel Orientation="Horizontal" Spacing="5" Margin="{DynamicResource OctopusPanelGroupMargin}" IsVisible="{Binding HasGroup}">
+            <TextBlock Classes="caption" Text="{Binding GroupName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            <lucide:LucideIcon Kind="Link" Size="11" IsVisible="{Binding IsGroupMerged}" VerticalAlignment="Center"
+                               Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                               arc:Tooltip.Tip="{l:AppLangResource GroupMergedWorkspacesTag}" />
+        </StackPanel>
+        <!-- Header: single list when no worktrees exist; workspace tree with "+ New branch" (Scheme C) once a git project has worktrees. -->
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="2" Margin="{DynamicResource OctopusPanelHeaderMargin}">
+            <TextBlock Classes="caption" VerticalAlignment="Center" Text="{Binding SectionHeaderText}" TextTrimming="CharacterEllipsis" />
+            <arc:Button Grid.Column="1" Variant="Ghost" Size="Small"
+                        IsVisible="{Binding CanCreateWorkspace}"
+                        Padding="6,0" Height="22" MinHeight="0"
+                        Command="{Binding NewBranchWorkspaceCommand}"
+                        AutomationProperties.Name="{l:AppLangResource WorkspaceNewBranch}"
+                        arc:Tooltip.Tip="{l:AppLangResource WorkspaceNewBranchTip}">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <lucide:LucideIcon Kind="GitBranch" Size="12" Foreground="{arc:ArcDesignTokenResource AccentStrong}" />
+                    <TextBlock FontSize="{arc:ArcDesignTokenResource TypeXS}" FontWeight="SemiBold"
+                               Foreground="{arc:ArcDesignTokenResource AccentStrong}"
+                               Text="{l:AppLangResource WorkspaceNewBranch}" VerticalAlignment="Center" />
+                </StackPanel>
+            </arc:Button>
+            <arc:Button x:Name="AddItemButton" Grid.Column="2" Classes="icon" Variant="Ghost"
+                        IsVisible="{Binding ShowFlatList}"
+                        Click="OnAddItemClick"
+                        AutomationProperties.Name="{l:AppLangResource NewItem}"
+                        arc:Tooltip.Tip="{l:AppLangResource NewItem}">
+                <lucide:LucideIcon Kind="Plus" Size="14" />
+            </arc:Button>
+            <arc:Button Grid.Column="2" Classes="icon" Variant="Ghost"
+                        IsVisible="{Binding HasWorkspaces}"
+                        Command="{Binding OpenWorkspaceCleanupCommand}"
+                        AutomationProperties.Name="{l:AppLangResource WorkspaceCleanupOpenSettingsTip}"
+                        arc:Tooltip.Tip="{l:AppLangResource WorkspaceCleanupOpenSettingsTip}">
+                <lucide:LucideIcon Kind="BrushCleaning" Size="13" />
+            </arc:Button>
+        </Grid>
+        <!-- No branch workspaces yet: flat reorderable list -->
+        <arc:ReorderableList x:Name="ItemList" ItemsSource="{Binding Items}"
+                             IsVisible="{Binding ShowFlatList}"
+                             Label="{l:AppLangResource ItemList}" Reordered="OnItemsReordered">
+            <arc:ReorderableList.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Spacing="1" ClipToBounds="False" />
+                </ItemsPanelTemplate>
+            </arc:ReorderableList.ItemsPanel>
+            <arc:ReorderableList.ItemTemplate>
+                <DataTemplate x:DataType="vm:ItemRowViewModel"><vm:ItemRowView /></DataTemplate>
+            </arc:ReorderableList.ItemTemplate>
+        </arc:ReorderableList>
+        <!-- Has branch workspaces: grouping tree (Default + each worktree, each with its own "+") -->
+        <ItemsControl ItemsSource="{Binding WorkspaceGroups}" IsVisible="{Binding HasWorkspaces}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Spacing="1" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:WorkspaceGroupViewModel"><vm:WorkspaceGroupView /></DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Classes="hint" Margin="10,2" Text="{l:AppLangResource GroupEmpty}" IsVisible="{Binding NoItems}" />
+
+    </StackPanel>
+</UserControl>
